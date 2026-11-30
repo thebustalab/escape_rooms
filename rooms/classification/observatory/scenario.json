@@ -2,11 +2,11 @@
   "chapter": "classification",
   "scenario": "observatory",
   "id": 31,
-  "status": "in_development",
+  "status": "ready",
   "datasetExplorer": "data/galaxy_plates.explorer.json",
   "title": "Good Seeing",
   "subtitle": "A summit observatory above the clouds, the night the owner drives his investors up",
-  "story": "The old observatory on the volcano's summit has one worker left: you. The island's new owner is building his resort far below, and tonight he is driving its investors up to look through the telescope. If they like what they see, the observatory stays open. If not, it closes. He has his pitch ready: \"The astronomer spent decades sorting galaxies by eye. On his last season's observations, we could simply call everything a spiral galaxy and we'd be right 9 times in 10, so why pay an astronomer?\" Before their headlights reach the summit, open the old astronomer's observations - their photographic plates. There are the training plates he classified manually for the main catalogue, and the held-back plates from his last season, kept in a notebook and never yet classified. Fit a model that gives each galaxy a probability of being an elliptical, predict the held-back plates at the 0.5 cut-off, and find which predictor most strongly influences your model. Then score your model's accuracy against calling everything a spiral, and count the ellipticals it catches. Show what the new owner's rule misses, then open the dome.",
+  "story": "One year earlier. The old observatory on the volcano's summit has one worker left: you. The island's new owner (a future villian?) is building his resort far below, and tonight he is driving its investors up to look through your telescope. If they like what they see, the observatory stays open. If not, it closes. He has his pitch ready: \"The astronomer spent decades sorting galaxies by eye. For his last season's observations, we could simply call everything a spiral galaxy and we'd be right 9 times in 10, so why pay an astronomer? We shoudl invest that money in my new resort instead!\" Before their headlights reach the summit, open the old astronomer's observations - their photographic plates. There are the training plates he classified manually for the main catalogue, and the held-back plates from his last season, kept in a notebook and never yet classified. Fit a model that gives each galaxy a probability of being an elliptical, predict the held-back plates at the 0.5 cut-off, and find which predictor most strongly influences your model. Then score your model's accuracy against calling everything a spiral, and count the ellipticals it catches. Show what the new owner's rule misses, then open the dome.",
   "enterLabel": "Open the plate cabinet",
   "doorLabels": true,
   "_designNotes": "Steps 1-3a (2026-11-08, session 'classification'): escape LOCKED in escapeBrief; design record in notes.md (3a choices in 'Premise, beats and ambience'; options record _scratch/blueprint_options.md); showpiece bank prototype and tests in _scratch/showpiece_bank/. Step 2: dataset data/galaxy_plates.csv (engineered, _scratch/build_plates.py) and verified ladder (_scratch/ladder_spec.md, ladder_key.csv). subtitle/story/enterLabel are drafts, locked at step 3b. escapeHints are content-phase wording, revisit at step 6. Single-player partner of classification/lair. No rooms, no enterButtons, no art. id 31 because 24 is reserved by the arc-5 hub; decoder entry at step 6.",
@@ -521,10 +521,10 @@
           "type": "door",
           "label": "The storm door out to the first deck",
           "box": [
-            0.6881,
-            0.3819,
-            0.7681,
-            0.6819
+            0.7045,
+            0.3249,
+            0.7845,
+            0.6249
           ],
           "direction": "forward",
           "to": "deck_moon",
@@ -23667,13 +23667,6 @@
           "src": "audio/deck_glow_breeze_bed_a.mp3",
           "volume": 0.9,
           "mode": "loop"
-        },
-        {
-          "src": "audio/deck_glow_steam_vent.mp3",
-          "volume": 0.0,
-          "mode": "interval",
-          "gapMin": 12,
-          "gapMax": 30
         }
       ]
     },
@@ -35517,13 +35510,6 @@
         {
           "src": "audio/deck_stars_tarp_flap.mp3",
           "volume": 0.9,
-          "mode": "interval",
-          "gapMin": 12,
-          "gapMax": 30
-        },
-        {
-          "src": "audio/deck_stars_car_distant.mp3",
-          "volume": 0.0,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
