@@ -85,39 +85,39 @@
 // A bare `./variant_resolve.js` import is NOT refreshed by bumping the <script> tag's ?v, so a changed
 // helper module (e.g. a new export) leaves browsers on a stale cached copy → "doesn't provide an export
 // named X" SyntaxError → blank page (the 2026-08-05 airship regression). Bump all three together.
-import { WebRConsole } from "./webr-console.js?v=184";
-import { pickActiveVariants, activeDoorVariant, fullSceneState, pickCinemagraphs, pickSfxLayers, pickTransit } from "./variant_resolve.js?v=184";   // Phase 3: per-hotspot state variants; monorail switch-door nav
-import * as PQ from "./puzzle_queue.js?v=184";   // dynamic puzzle queue: location-independent puzzle serving
-import * as CP from "./corr_panel.js?v=184";   // lower-triangle layout of the grid gate (clouds correlation panel)
-import { particleCount } from "./particles.js?v=184";
-import { mountLandingBackdrop } from "./landing_backdrop.js?v=184";   // landing text over a pan of the first room's clip   // ambient-particle vocabulary + per-kind field density
-import { buildLedgerCard, buildElevmapCard } from "./widgets.js?v=184";
-import { condHolds, lockedMessage } from "./cond.js?v=184";
-import { gridMatches } from "./grid_check.js?v=184";   // grid answer check; `partition:true` accepts any relabelling of the buckets   // ledger + elevation-map card DOM
-import * as LIVE from "./live_session.js?v=184";   // live scenarios: join the in-class session, HUD, deal/answer/deliver
-import * as RIDE from "./ride.js?v=184";
-import { mountPcaPlate } from "./pca_plate.js?v=184";   // the PCA plate instrument (voyage beach)
-import { mountFishBoard } from "./fish_board.js?v=184";   // the fish board instrument (harbour berth)
-import { mountDrawdown } from "./drawdown.js?v=184";
-import { mountTide } from "./tide_machine.js?v=184";   // the tide machine instrument (dunes escape)
-import { mountVarianceMeter } from "./variance_meter.js?v=184";   // the variance meter instrument (anova cellars escape)
-import { mountAnovaInstrument } from "./anova_instrument.js?v=184";   // the ANOVA instrument (Fisher's board, anova rooms; also the book, ch.12b)
-import { mountPermanovaInstrument } from "./permanova_instrument.js?v=184";   // its PERMANOVA sibling: the board's optional second tab
-import { mountGhostLines } from "./ghost_lines.js?v=184";   // the ghost-line board instrument (regression pits hub)
-import { mount as mountDatasetExplorer } from "./dataset_explorer.js?v=184";   // a dataset's STRUCTURE (instrument kind + the graded rooms' chip)
-import { mount as mountSigmoidBoard } from "./sigmoid_board.js?v=184";   // the S-curve board (classification day one, toy data)
-import { mount as mountScoreboard } from "./scoreboard.js?v=184";   // the scoreboard (classification day two, toy data)
-import { mountBank } from "./showpiece_bank.js?v=184";   // the showpiece bank (observatory's dome; card data inline on the hotspot)
+import { WebRConsole } from "./webr-console.js?v=185";
+import { pickActiveVariants, activeDoorVariant, fullSceneState, pickCinemagraphs, pickSfxLayers, pickTransit } from "./variant_resolve.js?v=185";   // Phase 3: per-hotspot state variants; monorail switch-door nav
+import * as PQ from "./puzzle_queue.js?v=185";   // dynamic puzzle queue: location-independent puzzle serving
+import * as CP from "./corr_panel.js?v=185";   // lower-triangle layout of the grid gate (clouds correlation panel)
+import { particleCount } from "./particles.js?v=185";
+import { mountLandingBackdrop } from "./landing_backdrop.js?v=185";   // landing text over a pan of the first room's clip   // ambient-particle vocabulary + per-kind field density
+import { buildLedgerCard, buildElevmapCard } from "./widgets.js?v=185";
+import { condHolds, lockedMessage } from "./cond.js?v=185";
+import { gridMatches } from "./grid_check.js?v=185";   // grid answer check; `partition:true` accepts any relabelling of the buckets   // ledger + elevation-map card DOM
+import * as LIVE from "./live_session.js?v=185";   // live scenarios: join the in-class session, HUD, deal/answer/deliver
+import * as RIDE from "./ride.js?v=185";
+import { mountPcaPlate } from "./pca_plate.js?v=185";   // the PCA plate instrument (voyage beach)
+import { mountFishBoard } from "./fish_board.js?v=185";   // the fish board instrument (harbour berth)
+import { mountDrawdown } from "./drawdown.js?v=185";
+import { mountTide } from "./tide_machine.js?v=185";   // the tide machine instrument (dunes escape)
+import { mountVarianceMeter } from "./variance_meter.js?v=185";   // the variance meter instrument (anova cellars escape)
+import { mountAnovaInstrument } from "./anova_instrument.js?v=185";   // the ANOVA instrument (Fisher's board, anova rooms; also the book, ch.12b)
+import { mountPermanovaInstrument } from "./permanova_instrument.js?v=185";   // its PERMANOVA sibling: the board's optional second tab
+import { mountGhostLines } from "./ghost_lines.js?v=185";   // the ghost-line board instrument (regression pits hub)
+import { mount as mountDatasetExplorer } from "./dataset_explorer.js?v=185";   // a dataset's STRUCTURE (instrument kind + the graded rooms' chip)
+import { mount as mountSigmoidBoard } from "./sigmoid_board.js?v=185";   // the S-curve board (classification day one, toy data)
+import { mount as mountScoreboard } from "./scoreboard.js?v=185";   // the scoreboard (classification day two, toy data)
+import { mountBank } from "./showpiece_bank.js?v=185";   // the showpiece bank (observatory's dome; card data inline on the hotspot)
    // the drawdown board instrument (diamonds escape)   // THE RIDE (subway): express lever + clip-sequence planner
-import * as BELL from "./bell_pull.js?v=184";
-import * as TCOUNT from "./transit_counter.js?v=184";   // the date plaque over a flat door transit (dunes time-skip)
-import * as DATEB from "./date_board.js?v=184";   // date lock: lock mode:"date", two slide-levers (dunes departure board)
-import * as INVY from "./inventory.js?v=184";   // carried items + the door that asks which to use (dunes)   // bell-pull (#16): dial mode:"pull" + lock mode:"state" (spa belfry)
-import { entryYaw } from "./entry_facing.js?v=184";   // face the way out on entering a room (every scenario)
-import * as HINTS from "./escape_hints.js?v=184";
-import * as LOCKC from "./lock_console.js?v=184";   // limited-attempt lock: lockout across openings, eyepiece views, failure + retry (observatory)   // escape-phase Hint chip: time-unlocked tiers (SCENARIO.escapeHints)
-import * as WARD from "./wardrobe.js?v=184";   // what the player wears + the outfit scanners on doors (lair)
-import * as WUI from "./wardrobe_ui.js?v=184";   // the wardrobe's drawings: figure, scan log, scanner dial, tote icons
+import * as BELL from "./bell_pull.js?v=185";
+import * as TCOUNT from "./transit_counter.js?v=185";   // the date plaque over a flat door transit (dunes time-skip)
+import * as DATEB from "./date_board.js?v=185";   // date lock: lock mode:"date", two slide-levers (dunes departure board)
+import * as INVY from "./inventory.js?v=185";   // carried items + the door that asks which to use (dunes)   // bell-pull (#16): dial mode:"pull" + lock mode:"state" (spa belfry)
+import { entryYaw } from "./entry_facing.js?v=185";   // face the way out on entering a room (every scenario)
+import * as HINTS from "./escape_hints.js?v=185";
+import * as LOCKC from "./lock_console.js?v=185";   // limited-attempt lock: lockout across openings, eyepiece views, failure + retry (observatory)   // escape-phase Hint chip: time-unlocked tiers (SCENARIO.escapeHints)
+import * as WARD from "./wardrobe.js?v=185";   // what the player wears + the outfit scanners on doors (lair)
+import * as WUI from "./wardrobe_ui.js?v=185";   // the wardrobe's drawings: figure, scan log, scanner dial, tote icons
 
 let SCENARIO = null;   // assigned once scenario.json loads (see the fetch at the foot of this file)
 
@@ -955,7 +955,9 @@ function openTote() {
 }
 // THE SCANNER DOOR: a door with `scannerWeights` weighs the outfit before it lets the player through. It runs AFTER
 // the door's own availableWhen/lockedBodies gate (handleDoor), and once passed the door stays open for the session
-// (D1). Pass: walk on exactly as the door would have (onPass, transit). Refuse: the world's line; at a door whose
+// (D1). Pass (Lucas, 2026-11-29): the door OPENS and the player stays put: its `onPass` effects apply now, so its
+// open-state art shows, and the card closes after the `scanLines.passed` line; the next click walks through (onPass,
+// transit) as an ordinary open door. Refuse: the world's line; at a door whose
 // `scanner.scanBudget` is spent, the lockdown line and then the `scanner.lockdownTo` room, budget reset.
 const scanKey = h => gateKey(room.key, h.id || h.label || "door");
 function playScanSfx(kind) {
@@ -965,7 +967,7 @@ function playScanSfx(kind) {
 function openScanner(h) {
   WUI.ensureWardrobeStyles(document);
   const dk = scanKey(h), W = h.scannerWeights, budget = WARD.budgetOf(h), time = WARD.scanTimeOf(SCENARIO);
-  const lines = Object.assign({ prompt: "Step into the scanner", refused: "Refused. The door stays shut.",
+  const lines = Object.assign({ prompt: "Step into the scanner", refused: "Refused. The door stays shut.", passed: "Cleared. The door opens.",
     lockdown: "Too many refused scans. The doors lock down." }, h.scanLines || {});
   const words = n => ["no", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine"][n] || String(n);
   const card = document.createElement("div"); card.className = "scancard";
@@ -987,9 +989,15 @@ function openScanner(h) {
       if (_viewGen !== gen || room !== at) return;               // the player has left: nothing more to do here
       if (ok) {
         playScanSfx("pass");
+        if (Array.isArray(h.onPass)) applyEffects(h.onPass);    // the door opens in the world (its open-state art)
+        let yaw = resumeYaw; try { yaw = viewer.getYaw(); } catch (e) {}
+        buildViewer(basePanorama(room, portalUnlocked(room)), yaw);
+        applyFx();
         if (!card.isConnected) return;                           // closed mid-scan: the door is open for the next click
-        closeModal();
-        return handleDoor(h, true);
+        fb.className = "qfeedback ok"; fb.textContent = lines.passed;
+        go.style.display = "none";
+        setTimeout(() => { if (card.isConnected && room === at) closeModal(); }, 1600);   // not _viewGen: the rebuild above bumped it
+        return;
       }
       lampsEl.innerHTML = WUI.budgetLampsHtml(budget, res.lockdown ? budget : WARD.refusalsSoFar(WR, dk));
       fb.className = "qfeedback no";
@@ -2194,7 +2202,7 @@ function drawStarfield(ctx, bx, by, bw, bh) {
   o.fillStyle = m; o.fillRect(0, 0, w, h);
   ctx.drawImage(off, bx, by);
 }
-function compositeAwakened(room, baseUrl, cb) {
+function compositeAwakened(room, baseUrl, cb, onFail) {
   const fd = forwardDoor(room);
   if (!fd || !Array.isArray(fd.box)) return cb(baseUrl);
   const base = new Image();
@@ -2207,7 +2215,7 @@ function compositeAwakened(room, baseUrl, cb) {
       cb(cv.toDataURL("image/png"));
     } catch (e) { console.error("awakened composite failed", e); cb(baseUrl); }
   };
-  base.onerror = () => cb(baseUrl);
+  base.onerror = () => { cb(baseUrl); if (onFail) onFail(); };   // stars missing: buildViewer retries (pano_load_retry spec)
   base.src = baseUrl;
 }
 // --- Per-hotspot state variants (Phase 3 / Option 2) ------------------------------------------------
@@ -2240,7 +2248,7 @@ function basePanorama(room, openState) {
 function _loadImg(src) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error("img " + src)); im.src = src; });
 }
-function compositeVariants(baseUrl, active, cb) {
+function compositeVariants(baseUrl, active, cb, onFail) {
   _loadImg(baseUrl).then(base => {
     const w = base.naturalWidth || base.width, h = base.naturalHeight || base.height;
     const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
@@ -2256,7 +2264,10 @@ function compositeVariants(baseUrl, active, cb) {
       });
       cb(cv.toDataURL("image/png"));
     });
-  }).catch(e => { console.error("variant composite failed", e); cb(baseUrl); });  // never block render on a bad variant
+  }).catch(e => {                                  // never block render on a bad variant: the base goes up now...
+    console.error("variant composite failed", e); cb(baseUrl);
+    if (onFail) onFail();                          // ...and buildViewer retries the composite (pano_load_retry spec)
+  });
 }
 // --- Ambient cinemagraphs (Phase: living scenes) ----------------------------------------------------
 // A hotspot may carry `cinemagraph:{box, video}` — a small looping video that animates ONLY its box over
@@ -2273,7 +2284,7 @@ let _cineStop = null;   // tears down the current room's cinemagraph rAF + <vide
 function activeCinemagraphs(r) {
   return pickCinemagraphs(r.hotspots, fullSceneState(activeVariants(r)));
 }
-function startCinemagraph(baseUrl, cines, yaw, live = () => true) {
+function startCinemagraph(baseUrl, cines, yaw, live = () => true, onFail) {
   _loadImg(baseUrl).then(baseImg => {
     if (!live()) return;                               // a newer view (another room, a portal transit) has taken over
     const W = baseImg.naturalWidth || baseImg.width, H = baseImg.naturalHeight || baseImg.height;
@@ -2327,7 +2338,10 @@ function startCinemagraph(baseUrl, cines, yaw, live = () => true) {
     };
     raf = requestAnimationFrame(draw);
     _cineStop = () => { cancelAnimationFrame(raf); vids.forEach(({ v }) => { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }); };
-  }).catch(e => { console.error("cinemagraph start failed", e); if (live()) _renderViewer(baseUrl, yaw); });
+  }).catch(e => {                                   // the still goes up now; the clip comes back on buildViewer's retry
+    console.error("cinemagraph start failed", e);
+    if (live()) { _renderViewer(baseUrl, yaw); if (onFail) onFail(); }
+  });
 }
 // VIEW GENERATIONS. A room view is built asynchronously (composite the awakened stars, then the variants, then
 // load the clip) and only then handed to _renderViewer. On a slow connection that can land SECONDS later, after
@@ -2442,26 +2456,67 @@ function flyThrough(go, ms = FLY_MS) {
     setTimeout(lift, 150);
   }, ms + 50);
 }
-function buildViewer(img, yaw = 0) {
+// A PANORAMA THAT FAILS TO LOAD IS RETRIED, AND NEVER STRANDS THE PLAYER (2026-11-25, lair playthrough). Pannellum
+// attaches markers only after a successful load, so one failed request (campus wifi, a slow phone) left a room with
+// no hotspots and no way on but a reload, which wipes the whole graded run. Now a failed view — pannellum's own load,
+// or a state-variant image the composite needs — is rebuilt after PANO_RETRY_MS[n] (same view generation, so a newer
+// view drops it, and never mid-ride or mid-transit); after the last retry a small "Try again" control re-runs the
+// build in place, keeping all run state. A variant failure still renders the base art at once, as before, so the
+// markers are up throughout. Pinned by tests/e2e/pano_load_retry.spec.js.
+const PANO_RETRY_MS = [800, 2000];
+let _panoLoad = null;                 // { gen, img, yaw, at, attempt, failed } for the view being built
+function _clearPanoRetry() { const el = document.getElementById("panoRetry"); if (el) el.remove(); }
+function _panoLoadFailed(gen, what) {
+  const L = _panoLoad;
+  if (!L || L.gen !== gen || gen !== _viewGen || room !== L.at) return;    // a newer view has taken over
+  if (what === "pano") $("#pano").classList.add("pano-load-failed");      // hide pannellum's raw error (a URL)
+  if (L.failed) return;               // one report per attempt (a variant fallback whose base then fails too)
+  L.failed = true;
+  const yawNow = () => { try { if (viewer && viewer.getYaw) return viewer.getYaw(); } catch (e) {} return L.yaw; };
+  if (L.attempt < PANO_RETRY_MS.length) {
+    console.warn("view load failed (" + what + "), retrying", L.attempt + 1, "of", PANO_RETRY_MS.length);
+    return setTimeout(() => {
+      if (gen !== _viewGen || room !== L.at || riding || transiting) return;
+      buildViewer(L.img, yawNow(), L.attempt + 1);
+    }, PANO_RETRY_MS[L.attempt]);
+  }
+  _clearPanoRetry();
+  const box = document.createElement("div");
+  box.id = "panoRetry";
+  const msg = document.createElement("span"); msg.setAttribute("role", "alert"); msg.textContent = "This view didn't load.";
+  const btn = document.createElement("button"); btn.type = "button"; btn.textContent = "Try again";
+  btn.onclick = () => {
+    _clearPanoRetry();
+    if (gen !== _viewGen || room !== L.at || riding || transiting) return;
+    buildViewer(L.img, yawNow());
+  };
+  box.append(msg, btn);
+  ($("#screen2") || document.body).appendChild(box);   // inside the game screen's stacking context, under any modal
+  const typing = document.activeElement && document.activeElement.matches("input, textarea, [contenteditable]");
+  if (!typing) btn.focus({ preventScroll: true });     // never pull focus out of the console or the notebook
+}
+function buildViewer(img, yaw = 0, attempt = 0) {
+  if (!attempt) _clearPanoRetry();    // a fresh view (another room, a solve, Try again) drops the old control
   syncRoomSfx();   // the backdrop may have changed state (a solve flipping the scene to night) — follow it with sound
   stateFade();
   const gen = ++_viewGen, live = () => gen === _viewGen;
+  _panoLoad = { gen, img, yaw, at: room, attempt, failed: false };
   const withCinemagraph = url => {
     if (!live()) return;
     const cines = activeCinemagraphs(room);
     if (!cines.length) return _renderViewer(url, yaw);   // no cinemagraph → static render (all existing rooms)
-    startCinemagraph(url, cines, yaw, live);
+    startCinemagraph(url, cines, yaw, live, () => _panoLoadFailed(gen, "clip"));
   };
   const withVariants = url => {
     if (!live()) return;
     const active = activeVariants(room);
     if (!active.length) return withCinemagraph(url);     // no variants → straight to cinemagraph check
-    compositeVariants(url, active, withCinemagraph);
+    compositeVariants(url, active, withCinemagraph, () => _panoLoadFailed(gen, "variant"));
   };
   // Awakened portal: bake the starfield into the texture so it tracks + wraps (see compositeAwakened),
   // THEN stamp any active variants, THEN run any ambient cinemagraphs on top of that composited base.
   if (SCENARIO.stonePortals && portalAwakened(room) && img === room.panorama) {
-    return compositeAwakened(room, img, withVariants);
+    return compositeAwakened(room, img, withVariants, () => _panoLoadFailed(gen, "stars"));
   }
   withVariants(img);
 }
@@ -2508,6 +2563,7 @@ function _renderViewer(img, yaw = 0, dynamic = false, bare = false) {   // bare:
   // (departure, arrival), where a dip to black between two frames of the same cab reads as a glitch.
   if (!_keepStage) stage.style.opacity = "0";
   _keepStage = false;
+  stage.classList.remove("pano-load-failed");   // a new viewer replaces any error a failed one left up
   viewer = pannellum.viewer("pano", {
     type: "equirectangular", panorama: img, dynamic: dynamic,
     haov: c.haov, vaov: c.vaov, vOffset: c.vOffset || 0,
@@ -2534,6 +2590,11 @@ function _renderViewer(img, yaw = 0, dynamic = false, bare = false) {   // bare:
   };
   viewer.on("load", reveal);
   setTimeout(reveal, 1200);                   // safety net if 'load' doesn't fire (e.g. image error)
+  // A room image that fails to load is retried by buildViewer (see PANO_RETRY_MS); clip canvases cannot fail this way.
+  if (typeof img === "string") {
+    const gen = _viewGen, mine = viewer;
+    viewer.on("error", () => { if (viewer === mine) _panoLoadFailed(gen, "pano"); });
+  }
 }
 const TURN = 45;
 $("#prev").onclick = () => viewer && viewer.setYaw(viewer.getYaw() - TURN, 600);
@@ -2865,6 +2926,7 @@ function startTransit(h, idx, withEntry = true, onArrive = null) {   // withEntr
   const run = {};
   transiting = run;
   ++_viewGen;                                  // any room view still being built must not paint over the transit
+  _clearPanoRetry();                           // ...and a stale "Try again" must not sit over the clip
   const walk = () => { if (transiting === run) { transiting = null; if (onArrive) onArrive(); else navigateTo(idx, withEntry, undefined, from && from.key); } };
   // Fade onto the art the arrival room will actually show: its last active FULL-SCENE variant (an awakened
   // room re-entered by a back door), else its base/open panorama.
@@ -3019,6 +3081,10 @@ function startTransit(h, idx, withEntry = true, onArrive = null) {   // withEntr
 // above all of #screen2, #done included, so a veil left up kills the card's buttons. A missing clip or a refused
 // play() goes straight to the card; reduced motion never gets here (startTransit returns false → the card alone).
 // Pinned by tests/e2e/escape_ride_fade.spec.js. Without `onArrive` nothing below changes.
+// `transit.fadeEnd: true` on such a ride (lair's monorail, Lucas 2026-11-29: "fade to black before and after, like
+// the other transits") swaps the held last frame for the ordinary ride's ending: the clip fades to black `endEarly` s
+// before its end over `fadeClip` ms, and the card lands over black (a black backdrop inside #screen2, same z as the
+// held frame), not over the room the player has ridden away from. Absent: the held frame, unchanged (observatory).
 const FLAT_DOOR_TIMING = { fadeOut: 500, skip: 0.3, fadeIn: 500, endEarly: 0.3, fadeClip: 500, fadeRoom: 500 };
 // `transit.counter` (dunes time-skip, 2026-11-11): a brass date plaque over the flat clip, ticking from `from` to
 // `to` (linearly, or at each `steps` clip time), forced to `to` as the clip fades out. Maths in transit_counter.js.
@@ -3050,9 +3116,10 @@ function startFlatDoorTransit(h, idx, withEntry, onArrive = null) {
   const back = target ? (target.hotspots || []).find(d => d && d.type === "door" && d.to === (from && from.key) && Array.isArray(d.box)) : null;
   const arriveYaw = back ? boxToYP(back.box, target.wrap || { haov: 360, vaov: 90 }).yaw : undefined;
   let video = null, counterEl = null;
+  const fadeEnd = !!(onArrive && t.fadeEnd);
   const arrive = async (held = false) => {
     if (counterEl) { counterEl.remove(); counterEl = null; }
-    if (onArrive) return _flatEscapeEnd(run, video, veil, held, onArrive);   // the escape: no room to arrive in
+    if (onArrive) return _flatEscapeEnd(run, video, veil, held, onArrive, fadeEnd && held);   // the escape: no room to arrive in
     if (video) { try { video.pause(); } catch (e) {} video.style.cssText = ""; _hideAfterDecode(video); }
     if (transiting !== run) { veil.remove(); return; }
     transiting = null;
@@ -3099,7 +3166,7 @@ function startFlatDoorTransit(h, idx, withEntry, onArrive = null) {
     if (onArrive) run.snd = _rideSfx(t);       // a faded escape ride's own sound, started with its clip (lair's monorail)
     const want = +T.skip || 0;                 // a seek on a not-yet-playing element can be dropped: re-apply it
     if (video.currentTime < want - 0.05) { try { video.currentTime = want; } catch (e) {} }
-    const outAt = onArrive ? () => video.duration || 0                                   // the escape plays to the end
+    const outAt = onArrive && !fadeEnd ? () => video.duration || 0                       // the escape plays to the end
                            : () => (video.duration || 0) - (+T.endEarly || 0) - (+T.fadeClip || 0) / 1000;
     const C = t.counter && t.counter.from && t.counter.to ? t.counter : null;
     const posted = C && C.toFromLock ? postedDates.get(C.toFromLock) || null : null;
@@ -3118,6 +3185,10 @@ function startFlatDoorTransit(h, idx, withEntry, onArrive = null) {
       await sleep(30);
     }
     if (counterEl) counterEl.textContent = TCOUNT.counterDay(C.from, TCOUNT.counterTo(C, posted), 1);
+    if (fadeEnd) {                             // fade to black like an ordinary ride, then the card over black
+      if (transiting === run) await fade(1, T.fadeClip);
+      return arrive(true);
+    }
     if (onArrive) {                            // hold the last frame, then the card over it
       const hold = t.holdMs != null && isFinite(+t.holdMs) ? Math.max(0, +t.holdMs) : BACKOUT_HOLD_MS;
       if (hold > 0 && transiting === run) await sleep(hold);
@@ -3143,9 +3214,14 @@ function _rideSfx(t) {
   try { const a = new Audio(t.sfx); a.volume = t.sfxVolume != null ? +t.sfxVolume : 0.9; a.play().catch(() => {}); return a; }
   catch (e) { return null; }
 }
-function _flatEscapeEnd(run, video, veil, held, onArrive) {
+function _flatEscapeEnd(run, video, veil, held, onArrive, black = false) {
   let still = null;
-  if (held && video && transiting === run) {
+  if (black && transiting === run) {           // `transit.fadeEnd`: the ride faded to black, so the card lands on black
+    still = document.createElement("div");
+    still.className = "transit-flat transit-fade-black";
+    still.style.cssText = "position:fixed;inset:0;background:#000;z-index:19";
+    ($("#screen2") || document.body).appendChild(still);
+  } else if (held && video && transiting === run) {
     try {
       const W = video.videoWidth, H = video.videoHeight;
       if (W && H && video.readyState >= 2) {
@@ -3872,6 +3948,7 @@ function startRide(plan) {
   let yaw = 0; try { yaw = viewer.getYaw(); } catch (e) {}
   const log = [];
   riding = { plan, stop: null, log };            // set NOW: markers go dead while the media loads
+  _clearPanoRetry();                             // a stale "Try again" must not sit over the ride
   const want = [...new Set([plan.arrival.state, ...plan.segments.map(s => s.state)])];
   Promise.all(want.map(st =>
     _loadImg(rideStill(cab, st)).catch(() => _loadImg(cab.panorama)).catch(() => null)

@@ -352,6 +352,12 @@ button.ghost { background:transparent; color:var(--ink); border:1px solid var(--
 .pnlm-controls-container, .pnlm-load-box { display:none !important; }
 #hud { position:fixed; left:50%; top:12px; transform:translateX(-50%); z-index:6; background:rgba(9,18,26,.82); border:1px solid var(--line); border-radius:999px; padding:6px 15px; font-size:12px; pointer-events:none; }
 #hud b { color:var(--amber); }
+/* A room image that failed to load (pano-player.js → PANO_RETRY_MS): pannellum's own error box (a raw URL) is
+   hidden, and after the automatic retries a small neutral control under the HUD re-attempts the view in place. */
+#pano.pano-load-failed .pnlm-error-msg { display:none !important; }
+#panoRetry { position:fixed; left:50%; top:52px; transform:translateX(-50%); z-index:6; display:flex; align-items:center; gap:10px;
+  max-width:92vw; background:rgba(9,18,26,.9); border:1px solid var(--line); border-radius:999px; padding:5px 6px 5px 15px; font-size:13px; }
+#panoRetry button { padding:5px 12px; border-radius:999px; font-size:13px; }
 
 /* pannellum hotspot markers */
 .hsmark { width:30px; height:30px; margin:-15px 0 0 -15px; border-radius:50%; cursor:pointer;

@@ -2,11 +2,11 @@
   "chapter": "classification",
   "scenario": "lair",
   "id": 30,
-  "status": "in_development",
+  "status": "ready",
   "datasetExplorer": "data/crater_monitoring.explorer.json",
   "title": "Staff Only",
   "subtitle": "A volcano resort on press day, after dark",
-  "story": "The resort on the volcano island opened to guests this spring. Its owner mines the sulfur that burns blue in the crater, runs night tours on catwalks above the vents, and tells every reporter that his eruption alarm is 99 percent accurate. You came for the press day, in the orange overalls and visitor badges issued to every guest. Tonight there is a red glow under the blue fire, and most of the staff have quietly left the mountain.\n\nSlip away from the tour and find the owner's monitoring record: the training days he built the alarm on, and this season's held-back days, which he never published. From them, work out the probability that an eruption follows within the week. Predict the held-back days. Find which reading drives the risk. Then count the eruption days your model caught, and how many of them the alarm missed. If the mountain is building, you need to know whether the alarm would say so.\n\nPick a side by the door you take at the start: one of you takes the control side (the seismic readings), the other the machine side (the gas readings). Neither half proves it alone. Each of you copies your half onto the press-kit USB stick you were given, over his glossy safety brochure. Then carry it onto the last monorail car of the night, down to the harbor hotel on the coast. Miss that car and you are on the crater until morning.",
+  "story": "The resort on the volcano island opened to guests this spring. Its owner (a villian, you suspect) mines the sulfur that burns blue in the crater, runs night tours on catwalks above the vents, and tells every reporter that his eruption alarm is 99 percent accurate. You came for the press day. Tonight there is a red glow under the blue fire, and most of the staff have quietly left the mountain. Slip away from the tour and find the owner's monitoring record: the training days he built the alarm on, and this season's held-back days, which he never published. From them, work out the probability that an eruption follows within the week. Find which reading drives the risk. Then count the eruption days your model caught, and how many of them the alarm missed. Pick a side at the start: one of you takes the control side (the seismic readings), the other the machine side (the gas readings). Each of you copies your data onto the press-kit USB stick you were given, then carry it onto the last monorail car of the night, down to the harbor hotel on the coast. Can you stop the villian!?",
   "enterLabel": "Slip away from the tour",
   "doorLabels": true,
   "_designNotes": "Steps 1-4a done (session 'data analysis'). Escape LOCKED in escapeBrief (2026-11-07). Ladder verified (step 2, 2026-11-07): _scratch/ladder_spec_draft.md, keys in _scratch/ladder_key.csv. Story (3a, 2026-11-08): logline B, the mountain is the clock, with the last monorail car as the hard stop; tension art-only; music from Lucas; debrief top level set here. Geography LOCKED at 3b (landing text vetted). The '99 percent' claim = the alarm over the calm year 2025 (99.45%), on the landing card. Room graph written at 4a (2026-11-08) by _scratch/build_network.py --write, the graph's authority: 17 rooms, shared lobby start, role by door (no enterButtons). No scene specs, no art yet; next 4b. id 30 because 24 is reserved by the arc-5 hub. Record: notes.md.",
@@ -35,7 +35,7 @@
     "byRole": {
       "control": {
         "title": "Your half of the record",
-        "body": "The seismic half of his record is done. Copy it onto the press-kit stick at the copy station here before you go. Down on the crater rim the station is still dark: your partner's half will light its gate panel with a number for you to key in. Behind the locker-room door the tall steel locker has sprung open, and the tag inside its door carries a number your partner needs."
+        "body": "The seismic half of his record is done. Copy it onto the press-kit stick at the copy station here before you go. Down on the crater rim the monorail station is still dark: your partner's half will light its gate panel with a number for you to key in. Behind the locker-room door the tall steel locker has sprung open, and the tag inside its door carries a number your partner needs."
       },
       "machine": {
         "title": "Your half of the record",
@@ -45,7 +45,7 @@
   },
   "escapeDone": {
     "title": "The last car down",
-    "body": "The gate's needle swings past the line and the doors slide open. The car drops away from the crater, the blue fire and the red glow shrinking behind you and the lights of the harbor hotel growing below. By morning the story is out, and boats are taking the guests off the island."
+    "body": "The gate's needle swings past the line and the doors slide open. The car drops away from the crater, the blue fire and the red glow shrinking behind you and the lights of the harbor hotel growing below. By morning the story is out, and boats are taking the guests off the island. Way to bust the villian!"
   },
   "coverPrompt": "Minimalist stylized thumbnail poster, seen square-on and flat, in the style of a night landscape photograph: a close view of a dark volcanic crater rim at night, its bowl brimming with cobalt-to-violet blue sulfur fire, a red-orange glow rising from the fire into a deep starry sky as an eruption builds. Across the black slope in the foreground runs one fine thin monorail beam on slender pylons, and on it one small sleek monorail car with a single band of warm white lit windows, heading down and away from the fire. Bold, graphic, very few elements, high contrast, reads clearly at thumbnail size. The only warm light is the car's small window band; no amber, no moon, no sun, no sea of cloud. No people, no text, no lettering, no letters, no numbers, no border.",
   "sharedWorldWith": [
@@ -121,7 +121,7 @@
           "note": "Wearables (wear slots, engine delta 1). Decoy badge."
         },
         {
-          "body": "A welcome poster beside the café: a photograph of the night tour on the catwalks over the blue fire, and under it, in print: <i>Our team wears orange.</i>",
+          "body": "",
           "box": [
             0.198,
             0.37,
@@ -129,10 +129,13 @@
             0.62
           ],
           "boxSource": "review:agent-vision",
+          "boxNote": "re-boxed 2026-11-24 to the whole poster (audit), agent verified on a crop",
+          "image": "clues/welcome_poster.jpg?v=7c8ec784",
+          "alt": "WELCOME Our team wears orange.",
+          "pickup": "The tour lobby's welcome poster: Our team wears orange.",
           "type": "clue",
           "label": "The welcome poster",
-          "note": "\"Our team wears orange\": the trap said outright once (notes.md). Orange is on everyone in every log, admitted or refused. Escape information, not a ladder clue (lobby is ungraded).",
-          "boxNote": "re-boxed 2026-11-24 to the whole poster (audit), agent verified on a crop"
+          "note": "\"Our team wears orange\": the trap said outright once (notes.md). Orange is on everyone in every log, admitted or refused. Escape information, not a ladder clue (lobby is ungraded)."
         },
         {
           "scanLog": {
@@ -240,7 +243,8 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
           },
           "type": "door",
           "direction": "open",
@@ -252,6 +256,10 @@
             {
               "set": "role",
               "to": "control"
+            },
+            {
+              "set": "staff_door_passed",
+              "to": true
             }
           ],
           "availableWhen": {
@@ -332,7 +340,19 @@
               "door": {
                 "direction": "open",
                 "to": "c_office"
-              }
+              },
+              "variants": [
+                {
+                  "state": "staff_door_open",
+                  "when": {
+                    "eq": [
+                      "staff_door_passed",
+                      true
+                    ]
+                  },
+                  "reveal": "the door open"
+                }
+              ]
             },
             {
               "id": "staff_door_log",
@@ -379,6 +399,14 @@
           "motionClosing": "Only the banner's cloth moves. The polished concrete floor and its reflections are perfectly still and do not ripple, shimmer or flow like water; the glass doors, the hard hats, the poster and everything else stay frozen.",
           "atmosphere": "Through the glass front on the viewer's right the view runs along the floodlit rim pad: the monorail platform's long flat canopy stands at the pad's far end, the plant's three tall stacks stand high over the canopy's left-hand end, and a floodlight mast stands to the right of the canopy. A sleek, quiet, expensive public tour lobby closed for the night: warm-white downlights on polished pale concrete, a neutral white spotlight on the hat hooks, the floodlit pad beyond the glass and a faint red tint low in the night sky over it, nothing red inside; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain",
           "negatives": "The polished concrete floor under the viewer's feet runs level to the staff door's sill and level out through the open glass doors onto the pad. EXACTLY ONE staff door, shut, with ONE blank scanner panel at its left and ONE blank log board at its right. EXACTLY THREE hard hats, all on the hook rail. EXACTLY TWO badges in the room: the kitchen badge on the café counter and the guide badge on its lanyard on the tour desk. No people in the poster. The crater floor, the catwalks and the works are NOT visible from here: the pad's own edge hides everything below the rim, and the ceiling hides the summit. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still.",
+          "states": {
+            "staff_door_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the door described here: the heavy brushed-steel staff door in the concrete wall facing the viewer now stands wide OPEN, swung back into the room beyond on its hinges, and through the doorway the windowless security office: pale grey walls, a polished grey floor running level from the lobby's concrete over the sill, the end of a curved brushed-steel duty desk under a wall of glowing blue monitor screens, bright cool white ceiling panel lights. The door frame, the wall round it, the square scanner panel beside the door (its face still a blank pale-grey plate with nothing on it) and the blank white board on the wall all stay exactly as they are. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
+              "change": "only the door, now standing open",
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (_scratch/door_open/gen_door_open.py); still only, the room has no clip",
+              "stillOnly": true
+            }
+          },
           "room": "lobby",
           "scaffold": {
             "kind": "skeleton",
@@ -1608,7 +1636,7 @@
           }
         },
         "scenePrompt": "This is a seamless 360-degree panorama from the middle of the low, wide public tour lobby on the ground floor of a new security building on a volcano's crater rim at night. This is an EQUIRECTANGULAR 360 panorama, not a flat photograph: the walls wrap continuously right around the viewer with strong barrel curvature, the ceiling and floor bow across the frame, and any surface toward the left or right of the frame is at the viewer's SIDE, seen at a glancing angle rather than face-on. It is NOT a flat frontal elevation of one wall, there is no single-vanishing-point composition, and it is never a view of the room from outside it or from across it. Directly behind the viewer, split across the extreme left and extreme right edges, is a plain stretch of smooth pale poured-concrete wall, uniform and unbroken: the far-left edge and the far-right edge are the two halves of this one surface and must match exactly in colour, texture, and lighting, joining into a single continuous, unbroken whole when the image wraps left to right. On the far left, well in from the edge of the frame, against the side wall, the resort's small café counter of pale stone and brushed steel with an espresso machine and a glass cake dome on it, and lying flat on the near end of its top ONE kitchen badge: a plain white card on a short white clip strap, nothing on it that can be read; to the left, on the back wall, a large framed welcome poster: a photograph of floodlit catwalks over blue fire on a crater floor, with a block of fine print below it too small to read and no figures pictured; just left of centre, on the wall facing the viewer, to the left of the staff door, a short steel rail of staff hooks under its own neutral white spotlight, and hanging on it EXACTLY THREE hard hats side by side: a safety-yellow hard hat, a signal-red hard hat and a pure white hard hat, white and not cream; dead ahead in the centre, standing well in from the edge of the frame, in the wall facing the viewer, the staff door: a heavy brushed-steel door, SHUT, set flush in its frame, the polished concrete floor under the viewer's feet running level to its sill; on the wall at the door's left at shoulder height, its scanner panel: a plain square panel set flush in the pale concrete behind a thin brushed-steel bezel, its face a blank pale-grey dial plate with nothing on it; just right of centre, on the same wall at the staff door's right, its log board: a tall steel-framed board with a plain blank pale face, empty, square to the viewer; just right of centre, hanging from the ceiling between that wall and the glass front, a tall narrow cobalt-blue resort banner of plain heavy cloth with one white outline of a crater on it and no lettering, its hem a little above the floor, its long hem lifted inward and rippling in the cool night air coming in through the open glass doors; to the right, in the full-height glass front on the viewer's right, the pair of glass front doors standing OPEN, the polished concrete floor running level out over the threshold onto the floodlit concrete of the rim pad outside; through the glass beyond, across the pad at the viewer's own level, the long flat concrete canopy of the monorail platform on its slender steel posts, a tall floodlight mast close outside, and lined up over the canopy's flat edge, high above you against the stars, the pale tops of the plant's three stacks; on the far right, well in from the edge of the frame, just inside the glass, the tour desk, a low counter of pale stone, and lying on it the guide's lanyard: a plain white strap with ONE plain white guide badge card on its clip, nothing on the card that can be read. Through the glass front on the viewer's right the view runs along the floodlit rim pad: the monorail platform's long flat canopy stands at the pad's far end, the plant's three tall stacks stand high over the canopy's left-hand end, and a floodlight mast stands to the right of the canopy. A sleek, quiet, expensive public tour lobby closed for the night: warm-white downlights on polished pale concrete, a neutral white spotlight on the hat hooks, the floodlit pad beyond the glass and a faint red tint low in the night sky over it, nothing red inside; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain. The polished concrete floor under the viewer's feet runs level to the staff door's sill and level out through the open glass doors onto the pad. EXACTLY ONE staff door, shut, with ONE blank scanner panel at its left and ONE blank log board at its right. EXACTLY THREE hard hats, all on the hook rail. EXACTLY TWO badges in the room: the kitchen badge on the café counter and the guide badge on its lanyard on the tour desk. No people in the poster. The crater floor, the catwalks and the works are NOT visible from here: the pad's own edge hides everything below the rim, and the ceiling hides the summit. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still. Shot on a full-frame DSLR at 24mm, f/8, warm-white downlights indoors and cool floodlight light through the glass, a clear moonless night outside, high dynamic range, realistic depth of field, fine natural film grain, true-to-life colour. EDGE DISCIPLINE: the leftmost 6% and the rightmost 6% of the image must contain nothing but the plain continuous backdrop named above — no object, structure, post, path, fence, building corner, vehicle or figure may appear, begin or end inside those two margins, and no cast shadow may fall across them. Keep every object of interest well inboard. THE GROUND IS ONE SURFACE: the ground at the extreme left edge and the ground at the extreme right edge are the SAME patch of ground seen from the same standing point. Its paving, texture, colour, wetness and the base of anything resting on it must continue unbroken and perfectly aligned across that join, at the same height and the same scale on both sides. Again: the extreme left and right edges must align perfectly into a plain stretch of smooth pale poured-concrete wall, uniform and unbroken, with no visible seam, join, or repetition.",
-        "specBuild": "7b05ebf712afcb105f6f",
+        "specBuild": "81f0d1a02f12632a8392",
         "seam": {
           "stage": "blurred",
           "band": "sky",
@@ -1694,9 +1722,12 @@
             0.303,
             0.62
           ],
-          "body": "A welcome poster beside the café: a photograph of the night tour on the catwalks over the blue fire, and under it, in print: <i>Our team wears orange.</i>",
+          "body": "",
           "boxSource": "review:agent-vision",
-          "boxNote": "re-boxed 2026-11-24 to the whole poster (audit), agent verified on a crop"
+          "boxNote": "re-boxed 2026-11-24 to the whole poster (audit), agent verified on a crop",
+          "image": "clues/welcome_poster.jpg?v=7c8ec784",
+          "pickup": "The tour lobby's welcome poster: Our team wears orange.",
+          "alt": "WELCOME Our team wears orange."
         },
         {
           "id": "the_staff_door_s_log",
@@ -1810,6 +1841,10 @@
             {
               "set": "role",
               "to": "control"
+            },
+            {
+              "set": "staff_door_passed",
+              "to": true
             }
           ],
           "availableWhen": {
@@ -1831,7 +1866,8 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
           }
         },
         {
@@ -1849,6 +1885,36 @@
           "edge": "depicted",
           "boxSource": "review:agent-vision",
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)"
+        },
+        {
+          "id": "staff_door_open_wash",
+          "type": "ambient",
+          "label": "The door open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene door-open state: an unmasked full-scene edit of scene.png (ref_clips_and_states.md).",
+          "variants": [
+            {
+              "state": "staff_door_open",
+              "when": {
+                "eq": [
+                  "staff_door_passed",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "lobby/scene_staff_door_open.png"
+            }
+          ]
         }
       ],
       "sfx": [
@@ -1884,7 +1950,7 @@
         {
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The screens here replay the seismic record the owner built his alarm on. In <code>crater_monitoring</code>, fit a logistic regression on the training days only, with <code>tremor_level</code> as the one predictor and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\". Find the probability the model gives the training day 2023-02-23 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The screens here replay the seismic record the owner built his alarm on. In crater_monitoring, fit a logistic regression on the training days only, with tremor_level as the one predictor and eruption_within_week as the response. The training days are the rows whose record is \"training\". Find the probability the model gives the training day 2023-02-23 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -1909,7 +1975,7 @@
           "boxSource": "draft:skeleton",
           "solveSfx": {
             "src": "audio/solve_c_office_the_seismic_record_on_the_screens_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           },
           "type": "puzzle",
           "label": "The seismic record on the screens",
@@ -1933,7 +1999,7 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_office_the_office_locker_keypad_unlock.mp3",
-            "volume": 0.6
+            "volume": 0.38479359637168825
           },
           "type": "lock",
           "label": "The office locker",
@@ -1984,7 +2050,7 @@
           }
         },
         {
-          "body": "The door register, open on the desk. In the margin, in a guard's hand: <i>Switchgear locker, turbine hall: 4813.</i>",
+          "body": "",
           "pickup": "The security office's door register: the switchgear locker in the turbine hall opens with 4813.",
           "box": [
             0.1597,
@@ -1993,6 +2059,8 @@
             0.6074
           ],
           "boxSource": "draft:skeleton",
+          "image": "clues/door_register.jpg?v=52d336c7",
+          "alt": "Switchgear locker, turbine hall: 4813",
           "type": "clue",
           "label": "The door register",
           "note": "Shows the switchgear-locker code the MACHINE player needs (machine's first partner code). Read aloud; nothing is synced. Escape-critical information, the one legitimate kind of clue in a graded room. The number is step 6's, and it must not equal or contain any value in _scratch/ladder_key.csv nor any count the ladder's boss rungs produce or tempt (notes.md -> Step 4a -> Partner-code numerals)."
@@ -2090,7 +2158,19 @@
               "at": "just right of centre",
               "desc": "on the side wall at chest height, a squat grey steel wall cabinet bolted to the wall, about as wide as a desk and half as tall, ONE solid door, SHUT, no window in it, a small steel keypad set in its door whose keys show only plain digits",
               "label": "The office locker",
-              "lock": true
+              "lock": true,
+              "variants": [
+                {
+                  "state": "office_locker_open",
+                  "when": {
+                    "eq": [
+                      "office_locker_open",
+                      true
+                    ]
+                  },
+                  "reveal": "the locker open"
+                }
+              ]
             },
             {
               "id": "to_c_roof",
@@ -2107,6 +2187,13 @@
           "rigid": "the wall cabinet and its keypad, the screens, the duty desk and the chairs, the lectern and the register, both doors and the stair",
           "atmosphere": "A cold, bright, windowless security office under white strip lights, the screens' cobalt glow on grey walls, a red glow in the duct behind the fan's blades; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain",
           "negatives": "The floor under the viewer's feet runs level to both open doors. EXACTLY ONE wall cabinet, its single solid door shut, so nothing inside it can be seen; its keypad keys show only plain digits. No tall locker anywhere in the room. The register's writing cannot be read. No window anywhere. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still.",
+          "states": {
+            "office_locker_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the locker described here: the squat grey steel wall cabinet bolted to the side wall just right of centre now has its ONE solid door standing wide OPEN, swung out on its hinges, the small digit keypad still on the door. Inside the cabinet, on a single steel shelf, sit two hard hats side by side: one bright blue hard hat and one bright green hard hat. The cabinet's inside is plain grey steel, lit by the room's cold white light. Everything else in the room stays exactly as it is. No people, no text, nothing that can be read.",
+              "change": "only the locker, its door now standing open",
+              "note": "Full-scene redraw of scene.png (_scratch/locker_open/gen_locker_open.py, take 1); only its locker region is composited onto scene.png and the base clip (composite_locker.py): the clip is the accepted base clip with the locker region held still, not a render"
+            }
+          },
           "room": "c_office",
           "scaffold": {
             "kind": "skeleton",
@@ -2201,7 +2288,7 @@
           }
         },
         "scenePrompt": "This is a seamless 360-degree panorama from the middle of the ground-floor security office behind the tour lobby of a new resort building on a volcano rim at night, a windowless room round one big central duty desk. This is an EQUIRECTANGULAR 360 panorama, not a flat photograph: the walls wrap continuously right around the viewer with strong barrel curvature, the ceiling and floor bow across the frame, and any surface toward the left or right of the frame is at the viewer's SIDE, seen at a glancing angle rather than face-on. It is NOT a flat frontal elevation of one wall, there is no single-vanishing-point composition, and it is never a view of the room from outside it or from across it. Directly behind the viewer, split across the extreme left and extreme right edges, is a plain stretch of pale grey painted wall, uniform and unbroken: the far-left edge and the far-right edge are the two halves of this one surface and must match exactly in colour, texture, and lighting, joining into a single continuous, unbroken whole when the image wraps left to right. To the left, well in from the edge of the frame, high on the side wall, a big square extractor fan in a steel housing behind a wire grille, the duct behind its broad steel blades glowing red, its blades caught mid-spin behind the grille, driven hard as it draws hot air out of the red-lit duct; to the left, below the fan against the same wall, a steel lectern holding the door register: a big open hardbound book of ruled columns, its handwriting too small to read; just left of centre, standing well in from the edge of the frame, in the side wall near the corner, the staff door standing OPEN, the grey vinyl floor under the viewer's feet running level through it onto the polished pale concrete of the tour lobby beyond, warm downlights out there; dead ahead in the centre, filling the middle of the room, a big horseshoe duty desk of pale grey laminate with three office chairs drawn up to it, and on the wall behind it, facing the viewer, a wall of six large screens showing scrolling cobalt seismic traces with no readable characters; just right of centre, on the side wall at chest height, a squat grey steel wall cabinet bolted to the wall, about as wide as a desk and half as tall, ONE solid door, SHUT, no window in it, a small steel keypad set in its door whose keys show only plain digits; to the right, standing well in from the edge of the frame, in the side wall, a steel door standing OPEN onto the foot of a concrete stair with steel rails climbing up toward the roof, the floor running level through the door to the stair's first step. A cold, bright, windowless security office under white strip lights, the screens' cobalt glow on grey walls, a red glow in the duct behind the fan's blades; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain. The floor under the viewer's feet runs level to both open doors. EXACTLY ONE wall cabinet, its single solid door shut, so nothing inside it can be seen; its keypad keys show only plain digits. No tall locker anywhere in the room. The register's writing cannot be read. No window anywhere. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still. Shot on a full-frame DSLR at 24mm, f/8, cold white overhead strip lights and the cobalt glow of screens, high dynamic range, realistic depth of field, fine natural film grain, true-to-life colour. EDGE DISCIPLINE: the leftmost 6% and the rightmost 6% of the image must contain nothing but the plain continuous backdrop named above — no object, structure, post, path, fence, building corner, vehicle or figure may appear, begin or end inside those two margins, and no cast shadow may fall across them. Keep every object of interest well inboard. THE GROUND IS ONE SURFACE: the ground at the extreme left edge and the ground at the extreme right edge are the SAME patch of ground seen from the same standing point. Its paving, texture, colour, wetness and the base of anything resting on it must continue unbroken and perfectly aligned across that join, at the same height and the same scale on both sides. Again: the extreme left and right edges must align perfectly into a plain stretch of pale grey painted wall, uniform and unbroken, with no visible seam, join, or repetition.",
-        "specBuild": "0c8a10ad775e8d439ffd",
+        "specBuild": "2a43fea673c1decbe1db",
         "seam": {
           "stage": "screened",
           "band": "ground",
@@ -2236,7 +2323,7 @@
           ],
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The screens here replay the seismic record the owner built his alarm on. In <code>crater_monitoring</code>, fit a logistic regression on the training days only, with <code>tremor_level</code> as the one predictor and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\". Find the probability the model gives the training day 2023-02-23 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The screens here replay the seismic record the owner built his alarm on. In crater_monitoring, fit a logistic regression on the training days only, with tremor_level as the one predictor and eruption_within_week as the response. The training days are the rows whose record is \"training\". Find the probability the model gives the training day 2023-02-23 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -2255,7 +2342,7 @@
           "form": "check",
           "solveSfx": {
             "src": "audio/solve_c_office_the_seismic_record_on_the_screens_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           }
         },
         {
@@ -2291,7 +2378,7 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_office_the_office_locker_keypad_unlock.mp3",
-            "volume": 0.6
+            "volume": 0.38479359637168825
           }
         },
         {
@@ -2335,8 +2422,10 @@
             0.2097,
             0.6074
           ],
-          "body": "The door register, open on the desk. In the margin, in a guard's hand: <i>Switchgear locker, turbine hall: 4813.</i>",
-          "pickup": "The security office's door register: the switchgear locker in the turbine hall opens with 4813."
+          "body": "",
+          "pickup": "The security office's door register: the switchgear locker in the turbine hall opens with 4813.",
+          "image": "clues/door_register.jpg?v=52d336c7",
+          "alt": "Switchgear locker, turbine hall: 4813"
         },
         {
           "id": "to_lobby",
@@ -2389,6 +2478,58 @@
               1
             ],
             "video": "c_office/cine_base.mp4"
+          }
+        },
+        {
+          "id": "office_locker_open_wash",
+          "type": "ambient",
+          "label": "The locker open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene locker-open state (Lucas, 2026-11-29): a full redraw of scene.png whose locker region alone is composited onto the still (_scratch/locker_open/composite_locker.py). `ambient` is filtered out of rendering.",
+          "variants": [
+            {
+              "state": "office_locker_open",
+              "when": {
+                "eq": [
+                  "office_locker_open",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "c_office/scene_office_locker_open.png"
+            }
+          ]
+        },
+        {
+          "id": "clip_office_locker_open",
+          "type": "ambient",
+          "label": "Scene motion (office_locker_open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "The base clip with the open locker's region composited in (_scratch/locker_open/composite_locker.py, Lucas 2026-11-29).",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "c_office/cine_office_locker_open.mp4",
+            "state": "office_locker_open"
           }
         }
       ],
@@ -5099,7 +5240,7 @@
         {
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The camera wall's console wants to know which day of this season looked worst. In <code>crater_monitoring</code>, fit a logistic regression on the training days with all four readings, <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code>, as the predictors and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
+            "prompt": "The camera wall's console wants to know which day of this season looked worst. In crater_monitoring, fit a logistic regression on the training days with all four readings, quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h, as the predictors and eruption_within_week as the response. The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to p, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
             "answer": "2026-09-29",
             "idColumn": "date",
             "idNoun": "day",
@@ -5126,7 +5267,7 @@
           "boxNote": "round 1 (2026-11-23), new still: console desk and both monitor rows",
           "solveSfx": {
             "src": "audio/solve_c_cameras_the_camera_wall_console_access_blip.mp3",
-            "volume": 0.6
+            "volume": 0.02787583184182322
           },
           "type": "puzzle",
           "label": "The camera wall console",
@@ -5281,7 +5422,8 @@
           "boxSource": "review:agent-vision",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
           },
           "type": "door",
           "direction": "open",
@@ -5297,6 +5439,12 @@
             "log": "The server room door's log",
             "weights": "notes.md -> ESCAPE DETAIL -> The logs -> L2' (verify_logs.py)"
           },
+          "onPass": [
+            {
+              "set": "server_door_passed",
+              "to": true
+            }
+          ],
           "note": "Depicted door: a real object in the art, its destination visible from here. The door's box sits on its scanner panel (S-shaped dial, needle drawn by script over a blank panel; art constraint 1). Checks the outfit on the way IN only; passage only, never re-locks."
         }
       ],
@@ -5358,7 +5506,19 @@
               "door": {
                 "direction": "open",
                 "to": "c_server"
-              }
+              },
+              "variants": [
+                {
+                  "state": "server_door_open",
+                  "when": {
+                    "eq": [
+                      "server_door_passed",
+                      true
+                    ]
+                  },
+                  "reveal": "the door open"
+                }
+              ]
             },
             {
               "id": "server_door_log",
@@ -5373,6 +5533,14 @@
           "motionClosing": "Only the pictures on the monitors move; the hanging lamp and its cable hang perfectly still, and the console, the monitor frames, the stair, the grille, the door and the walls stay perfectly still.",
           "atmosphere": "A small, dark, close monitor room, the curved wall of screens glowing dark blue, one pool of lamplight on the console, and the faint red of the grille in the floor; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain",
           "negatives": "The floor under the viewer's feet runs level to the server room door's sill and to the foot of the stair. EXACTLY ONE door, shut, with ONE blank scanner panel and ONE blank log board. EXACTLY ONE hanging lamp. The monitors show no people and no garments. No window. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still.",
+          "states": {
+            "server_door_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the door described here: the heavy steel server room door in the dark acoustic-panelled wall now stands wide OPEN, swung back on its hinges, and through the doorway a cold, narrow aisle between two rows of tall black glass-fronted server racks dotted with tiny blue status lights, bright white ceiling light strips, a perforated steel tile floor running level through the doorway. The door frame, the wall round it, the square scanner panel beside the door (its face still a blank pale-grey plate with nothing on it) and the blank white board on the wall all stay exactly as they are. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
+              "change": "only the door, now standing open",
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (_scratch/door_open/gen_door_open.py); still only, the room has no clip",
+              "stillOnly": true
+            }
+          },
           "room": "c_cameras",
           "scaffold": {
             "kind": "skeleton",
@@ -5444,7 +5612,7 @@
           }
         },
         "scenePrompt": "This is a seamless 360-degree panorama from the middle of a small, dark camera room in a new security building at night, one long curved wall of monitors. This is an EQUIRECTANGULAR 360 panorama, not a flat photograph: the walls wrap continuously right around the viewer with strong barrel curvature, the ceiling and floor bow across the frame, and any surface toward the left or right of the frame is at the viewer's SIDE, seen at a glancing angle rather than face-on. It is NOT a flat frontal elevation of one wall, there is no single-vanishing-point composition, and it is never a view of the room from outside it or from across it. Directly behind the viewer, split across the extreme left and extreme right edges, is a plain stretch of dark grey acoustic-panelled wall, uniform and unbroken: the far-left edge and the far-right edge are the two halves of this one surface and must match exactly in colour, texture, and lighting, joining into a single continuous, unbroken whole when the image wraps left to right. Just left of centre, standing well in from the edge of the frame, through a cut in the wall, the foot of a steep concrete stair with steel rails, starting on the room's own floor and climbing UP out of sight toward the roof, night air and pale light coming down it from the open stair-well at its head, the floor running level to its first step; just left of centre, set in the floor between the stair's foot and the console, a square steel grille over the building's cable shaft, a faint red glow coming up through its bars from far below; dead ahead in the centre, facing the viewer, a long low console of dark steel with a keyboard, under one long curved wall of monitors showing dim dark-blue night views of empty catwalks, an empty rim pad and dark machinery, with no readable characters; dead ahead in the centre, hanging on a long black cable from the ceiling over the console, a work lamp with a conical steel shade, hanging straight down and at rest on its long cable, the cable taut and vertical, the shade level, its round pool of light lying centred on the console below it; just right of centre, in the wall, the server room door: a heavy steel door, SHUT, set flush in its frame, the floor running level to its sill; on the wall at its left at shoulder height, its scanner panel: a plain square panel in a dark steel housing screwed to the acoustic panels, its face a blank pale-grey dial plate with nothing on it; to the right, on the same wall to the right of the door, its log board: a tall steel-framed board with a plain blank pale face, empty, square to the viewer. A small, dark, close monitor room, the curved wall of screens glowing dark blue, one pool of lamplight on the console, and the faint red of the grille in the floor; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain. The floor under the viewer's feet runs level to the server room door's sill and to the foot of the stair. EXACTLY ONE door, shut, with ONE blank scanner panel and ONE blank log board. EXACTLY ONE hanging lamp. The monitors show no people and no garments. No window. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still. Shot on a full-frame DSLR at 24mm, f/8, a dim room lit by the cool blue-grey glow of monitors and one hanging work lamp, high dynamic range, realistic depth of field, fine natural film grain, true-to-life colour. EDGE DISCIPLINE: the leftmost 6% and the rightmost 6% of the image must contain nothing but the plain continuous backdrop named above — no object, structure, post, path, fence, building corner, vehicle or figure may appear, begin or end inside those two margins, and no cast shadow may fall across them. Keep every object of interest well inboard. THE GROUND IS ONE SURFACE: the ground at the extreme left edge and the ground at the extreme right edge are the SAME patch of ground seen from the same standing point. Its paving, texture, colour, wetness and the base of anything resting on it must continue unbroken and perfectly aligned across that join, at the same height and the same scale on both sides. Again: the extreme left and right edges must align perfectly into a plain stretch of dark grey acoustic-panelled wall, uniform and unbroken, with no visible seam, join, or repetition.",
-        "specBuild": "85b5adf15e9e2af08ea9",
+        "specBuild": "49782ed290b6226e0c49",
         "seam": {
           "stage": "screened",
           "band": "mid",
@@ -5481,7 +5649,7 @@
           ],
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The camera wall's console wants to know which day of this season looked worst. In <code>crater_monitoring</code>, fit a logistic regression on the training days with all four readings, <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code>, as the predictors and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
+            "prompt": "The camera wall's console wants to know which day of this season looked worst. In crater_monitoring, fit a logistic regression on the training days with all four readings, quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h, as the predictors and eruption_within_week as the response. The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to p, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
             "answer": "2026-09-29",
             "idColumn": "date",
             "idNoun": "day",
@@ -5507,7 +5675,7 @@
           "boxNote": "round 1 (2026-11-23), new still: console desk and both monitor rows",
           "solveSfx": {
             "src": "audio/solve_c_cameras_the_camera_wall_console_access_blip.mp3",
-            "volume": 0.6
+            "volume": 0.02787583184182322
           }
         },
         {
@@ -5667,8 +5835,45 @@
           "boxSource": "review:agent-vision",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
-          }
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
+          },
+          "onPass": [
+            {
+              "set": "server_door_passed",
+              "to": true
+            }
+          ]
+        },
+        {
+          "id": "server_door_open_wash",
+          "type": "ambient",
+          "label": "The door open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene door-open state: an unmasked full-scene edit of scene.png (ref_clips_and_states.md).",
+          "variants": [
+            {
+              "state": "server_door_open",
+              "when": {
+                "eq": [
+                  "server_door_passed",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "c_cameras/scene_server_door_open.png"
+            }
+          ]
         }
       ],
       "panorama": "c_cameras/scene.png",
@@ -5706,7 +5911,7 @@
         {
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "A risk score is only as good as the readings it leans on, and this terminal asks which seismic reading should carry the most weight. In <code>crater_monitoring</code>, put the four readings <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code> on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and <code>eruption_within_week</code> as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose <code>record</code> is \"training\". Assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the reading that moves the probability most.",
+            "prompt": "A risk score is only as good as the readings it leans on, and this terminal asks which seismic reading should carry the most weight. In crater_monitoring, put the four readings quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and eruption_within_week as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose record is \"training\". Assign the plot to p, press “Draw the clickable chart”, and click the reading that moves the probability most.",
             "answer": "quake_count",
             "idColumn": "variable",
             "idNoun": "reading",
@@ -5733,7 +5938,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_server_the_server_rack_terminal_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           },
           "type": "puzzle",
           "label": "The server rack terminal",
@@ -5954,7 +6159,7 @@
           ],
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "A risk score is only as good as the readings it leans on, and this terminal asks which seismic reading should carry the most weight. In <code>crater_monitoring</code>, put the four readings <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code> on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and <code>eruption_within_week</code> as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose <code>record</code> is \"training\". Assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the reading that moves the probability most.",
+            "prompt": "A risk score is only as good as the readings it leans on, and this terminal asks which seismic reading should carry the most weight. In crater_monitoring, put the four readings quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and eruption_within_week as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose record is \"training\". Assign the plot to p, press “Draw the clickable chart”, and click the reading that moves the probability most.",
             "answer": "quake_count",
             "idColumn": "variable",
             "idNoun": "reading",
@@ -5980,7 +6185,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_server_the_server_rack_terminal_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           }
         },
         {
@@ -6043,7 +6248,7 @@
         },
         {
           "src": "audio/c_server_contactor_thunk.mp3",
-          "volume": 0.35,
+          "volume": 0.19042669765383685,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -6311,12 +6516,12 @@
       "sfx": [
         {
           "src": "audio/c_vault_rock_rumble_bed_a.mp3",
-          "volume": 0.3,
+          "volume": 0.18290595107268107,
           "mode": "loop"
         },
         {
           "src": "audio/c_vault_seep_drip.mp3",
-          "volume": 0.35,
+          "volume": 0.3453248533234517,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -6341,7 +6546,7 @@
         {
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The owner calls his alarm 99 percent accurate. In <code>crater_monitoring</code>, the alarm's call for each day is the <code>resort_alarm</code> column. Fit the camera room's model again (a logistic regression on the training days, with <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code> as the predictors and <code>eruption_within_week</code> as the response), and predict the held-back days at the 0.5 cut-off (its <code>predicted_class</code>). The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". First compare how many held-back days your model calls right with how many the alarm calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (<code>eruption_within_week</code> is \"yes\"), on how many did your model say yes while the alarm said no? Store that number of days, as a single whole number, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The owner calls his alarm 99 percent accurate. In crater_monitoring, the alarm's call for each day is the resort_alarm column. Fit the camera room's model again (a logistic regression on the training days, with quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h as the predictors and eruption_within_week as the response), and predict the held-back days at the 0.5 cut-off (its predicted_class). The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". First compare how many held-back days your model calls right with how many the alarm calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (eruption_within_week is \"yes\"), on how many did your model say yes while the alarm said no? Store that number of days, as a single whole number, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -6367,7 +6572,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_villain_the_terminal_on_his_desk_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           },
           "type": "puzzle",
           "label": "The terminal on his desk",
@@ -6379,7 +6584,7 @@
           "lockedBody": "His terminal opens on the alarm's record; it is no use to you until you know what drives the risk."
         },
         {
-          "body": "His copy station, a port beside the terminal on his desk.",
+          "body": "The villian's copy station, a port beside the terminal on his desk.",
           "box": [
             0.125,
             0.585,
@@ -11719,7 +11924,7 @@
           ],
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The owner calls his alarm 99 percent accurate. In <code>crater_monitoring</code>, the alarm's call for each day is the <code>resort_alarm</code> column. Fit the camera room's model again (a logistic regression on the training days, with <code>quake_count</code>, <code>tremor_level</code>, <code>ground_swelling_cm</code> and <code>wind_speed_km_per_h</code> as the predictors and <code>eruption_within_week</code> as the response), and predict the held-back days at the 0.5 cut-off (its <code>predicted_class</code>). The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". First compare how many held-back days your model calls right with how many the alarm calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (<code>eruption_within_week</code> is \"yes\"), on how many did your model say yes while the alarm said no? Store that number of days, as a single whole number, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The owner calls his alarm 99 percent accurate. In crater_monitoring, the alarm's call for each day is the resort_alarm column. Fit the camera room's model again (a logistic regression on the training days, with quake_count, tremor_level, ground_swelling_cm and wind_speed_km_per_h as the predictors and eruption_within_week as the response), and predict the held-back days at the 0.5 cut-off (its predicted_class). The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". First compare how many held-back days your model calls right with how many the alarm calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (eruption_within_week is \"yes\"), on how many did your model say yes while the alarm said no? Store that number of days, as a single whole number, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -11744,7 +11949,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_c_villain_the_terminal_on_his_desk_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           }
         },
         {
@@ -11757,7 +11962,7 @@
             0.217,
             0.77
           ],
-          "body": "His copy station, a port beside the terminal on his desk.",
+          "body": "The villian's copy station, a port beside the terminal on his desk.",
           "availableWhen": {
             "solved": "c_villain"
           },
@@ -11850,7 +12055,7 @@
         },
         {
           "src": "audio/c_villain_grille_tick.mp3",
-          "volume": 0.35,
+          "volume": 0.19666534396347712,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -12031,7 +12236,8 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
           },
           "type": "door",
           "direction": "open",
@@ -12047,6 +12253,12 @@
             "log": "The turbine hall door's log",
             "weights": "notes.md -> ESCAPE DETAIL -> The logs -> L1' (verify_logs.py)"
           },
+          "onPass": [
+            {
+              "set": "turbine_door_passed",
+              "to": true
+            }
+          ],
           "note": "Depicted door: a real object in the art, its destination visible from here. The door's box sits on its scanner panel (S-shaped dial, needle drawn by script over a blank panel; art constraint 1). Checks the outfit on the way IN only; passage only, never re-locks."
         }
       ],
@@ -12079,7 +12291,19 @@
               "door": {
                 "direction": "open",
                 "to": "m_turbine"
-              }
+              },
+              "variants": [
+                {
+                  "state": "turbine_door_open",
+                  "when": {
+                    "eq": [
+                      "turbine_door_passed",
+                      true
+                    ]
+                  },
+                  "reveal": "the door open"
+                }
+              ]
             },
             {
               "id": "turbine_door_log",
@@ -12130,6 +12354,14 @@
           "rigid": "the turbine hall and its door, the scanner panel, the log board, the stacks, the crate and the armbands, the cart and the overalls, the stair and its handrails, the pipe, the trough and the drain grating",
           "atmosphere": "A hard-lit industrial apron below a rock wall under towering stacks, warm-white floodlights on concrete and steel, a red glow in the open cable trench along the apron; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new but the old stone observatory on the island's far summit, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain",
           "negatives": "The concrete apron under the viewer's feet runs level to the turbine hall door's sill and to the foot of the plant stair. EXACTLY ONE door in the hall's side, shut, with ONE blank scanner panel and ONE blank log board. EXACTLY THREE armbands, all in the crate; the only overalls are the gray ones in the cart. The crater is NOT visible from here: the rim wall and the hall hide it. The harbor and the coast are NOT visible: the edge of the plant's terrace hides them. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new except the old pale stone observatory on the island's far summit, the ONLY old building in view, drawn whole and left as it is, never modernised or left out; its window light is warm, never white or electric blue. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still.",
+          "states": {
+            "turbine_door_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the door described here: the heavy steel door in the turbine hall's ribbed steel cladding now stands wide OPEN, swung back on its hinges against the cladding, and through the doorway the bright inside of the very tall turbine hall: pale walls, steel columns, a polished grey concrete floor running level out over the sill onto the floodlit concrete apron, cool white light spilling out of the doorway onto the apron. The door frame, the wall round it, the square scanner panel beside the door (its face still a blank pale-grey plate with nothing on it) and the blank white board on the wall all stay exactly as they are. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
+              "change": "only the door, now standing open",
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (_scratch/door_open/gen_door_open.py); its clip is rendered from this still",
+              "motionClosing": "The open steel door, its frame, the ribbed cladding round it, the scanner panel and everything seen through the doorway inside the turbine hall stay perfectly still and rigid; the door never swings or closes, and nothing moves inside the hall."
+            }
+          },
           "room": "m_yard",
           "scaffold": {
             "kind": "skeleton",
@@ -14289,7 +14521,7 @@
           }
         },
         "scenePrompt": "This is a seamless 360-degree panorama from the floodlit concrete apron of a new geothermal plant on a volcano's seaward flank at night, at the foot of a stair down from the crater rim. This is an EQUIRECTANGULAR 360 panorama, not a flat photograph: the walls wrap continuously right around the viewer with strong barrel curvature, the ceiling and floor bow across the frame, and any surface toward the left or right of the frame is at the viewer's SIDE, seen at a glancing angle rather than face-on. It is NOT a flat frontal elevation of one wall, there is no single-vanishing-point composition, and it is never a view of the room from outside it or from across it. Directly behind the viewer, split across the extreme left and extreme right edges, is the open dark night sky over the apron's plain concrete seaward edge, uniform and unbroken: the far-left edge and the far-right edge are the two halves of this one surface and must match exactly in colour, texture, and lighting, joining into a single continuous, unbroken whole when the image wraps left to right. To the left, at the foot of the first of three tall pale concrete stacks, under its own neutral white floodlight, an open grey plastic crate standing on the apron with EXACTLY THREE armbands laid side by side across its top: a matte black armband, a chocolate brown armband and a metallic gold armband; above it the stacks tower more than a hundred meters overhead, small red lamps on their tops; just left of centre, in the long, tall steel side of the turbine hall facing the viewer, near its corner, the turbine hall door: a heavy steel door, SHUT, set flush in its frame, the concrete under the viewer's feet running level to its sill; on the wall at its left at shoulder height, its scanner panel: a plain square panel in a weatherproof cast-steel housing bolted to the hall's ribbed cladding, its face a blank pale-grey dial plate with nothing on it; dead ahead in the centre, on the same steel wall a few paces to the right of the door, toward the hall's corner, its log board: a tall steel-framed board with a plain blank pale face, empty, square to the viewer; dead ahead in the centre, far off over the rim's skyline and set far higher than the stacks' tops, the island's summit, its top flattened into a small crown: a tiny pale dome on its near edge beside a few low stone buildings, the old observatory, one warm pinprick of window light among them; dead ahead in the centre, just round the hall's corner, a long steel trough standing on the apron, its far end spilling into a drain grating in the concrete, and over it a short steel overflow pipe sticking out from the hall's end wall, a thick steady rope of hot condensate falling from the pipe and drumming into the trough; just right of centre, standing well in from the edge of the frame, the apron under the viewer's feet runs level to the foot of the plant stair: a long straight steel stair with yellow handrails climbing the steep rock wall UP to the crater rim, where the edge of the monorail platform's flat canopy shows on the skyline high above you; to the right, a few paces away on the apron, a wheeled canvas laundry cart with a neat stack of folded plain mid-gray overalls in it. A hard-lit industrial apron below a rock wall under towering stacks, warm-white floodlights on concrete and steel, a red glow in the open cable trench along the apron; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new but the old stone observatory on the island's far summit, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain. The concrete apron under the viewer's feet runs level to the turbine hall door's sill and to the foot of the plant stair. EXACTLY ONE door in the hall's side, shut, with ONE blank scanner panel and ONE blank log board. EXACTLY THREE armbands, all in the crate; the only overalls are the gray ones in the cart. The crater is NOT visible from here: the rim wall and the hall hide it. The harbor and the coast are NOT visible: the edge of the plant's terrace hides them. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new except the old pale stone observatory on the island's far summit, the ONLY old building in view, drawn whole and left as it is, never modernised or left out; its window light is warm, never white or electric blue. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still. Shot on a full-frame DSLR at 24mm, f/8, warm-white floodlights on the plant, a clear moonless night, small red lamps high on the stacks, high dynamic range, realistic depth of field, fine natural film grain, true-to-life colour. EDGE DISCIPLINE: the leftmost 6% and the rightmost 6% of the image must contain nothing but the plain continuous backdrop named above — no object, structure, post, path, fence, building corner, vehicle or figure may appear, begin or end inside those two margins, and no cast shadow may fall across them. Keep every object of interest well inboard. THE GROUND IS ONE SURFACE: the ground at the extreme left edge and the ground at the extreme right edge are the SAME patch of ground seen from the same standing point. Its paving, texture, colour, wetness and the base of anything resting on it must continue unbroken and perfectly aligned across that join, at the same height and the same scale on both sides. Again: the extreme left and right edges must align perfectly into the open dark night sky over the apron's plain concrete seaward edge, uniform and unbroken, with no visible seam, join, or repetition.",
-        "specBuild": "b96c7708a20e3e8d315c",
+        "specBuild": "081a6e0c048a57c71f42",
         "seam": {
           "stage": "screened",
           "band": "ground",
@@ -14484,8 +14716,15 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
-          }
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
+          },
+          "onPass": [
+            {
+              "set": "turbine_door_passed",
+              "to": true
+            }
+          ]
         },
         {
           "id": "clip_base",
@@ -14506,6 +14745,58 @@
               1
             ],
             "video": "m_yard/cine_base.mp4"
+          }
+        },
+        {
+          "id": "turbine_door_open_wash",
+          "type": "ambient",
+          "label": "The door open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene door-open state: an unmasked full-scene edit of scene.png (ref_clips_and_states.md).",
+          "variants": [
+            {
+              "state": "turbine_door_open",
+              "when": {
+                "eq": [
+                  "turbine_door_passed",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "m_yard/scene_turbine_door_open.png"
+            }
+          ]
+        },
+        {
+          "id": "clip_turbine_door_open",
+          "type": "ambient",
+          "label": "Scene motion (door open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "The open-door clip rendered from the open still (queue_state_clips.py), accepted by Lucas on tab 3.",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "m_yard/cine_turbine_door_open.mp4",
+            "state": "turbine_door_open"
           }
         }
       ],
@@ -14542,7 +14833,7 @@
         {
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The plant's gas log runs back over every day the owner built his alarm on. In <code>crater_monitoring</code>, fit a logistic regression on the training days only, with <code>sulfur_dioxide_tonnes_per_day</code> as the one predictor and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\". Find the probability the model gives the training day 2021-10-20 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The plant's gas log runs back over every day the owner built his alarm on. In crater_monitoring, fit a logistic regression on the training days only, with sulfur_dioxide_tonnes_per_day as the one predictor and eruption_within_week as the response. The training days are the rows whose record is \"training\". Find the probability the model gives the training day 2021-10-20 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -14568,7 +14859,7 @@
           "boxNote": "unconfirmed: refine pass did not confirm it (refused or failed on its crop); first-pass box kept",
           "solveSfx": {
             "src": "audio/solve_m_turbine_the_plant_s_gas_log_access_blip.mp3",
-            "volume": 0.6
+            "volume": 0.02787583184182322
           },
           "type": "puzzle",
           "label": "The plant's gas log",
@@ -14592,7 +14883,7 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_turbine_the_switchgear_locker_keypad_unlock.mp3",
-            "volume": 0.6
+            "volume": 0.38479359637168825
           },
           "type": "lock",
           "label": "The switchgear locker",
@@ -14642,7 +14933,7 @@
           }
         },
         {
-          "body": "A key tag on a hook by the switchgear, inked by hand: <i>Office locker, security office: 8371.</i>",
+          "body": "",
           "pickup": "The turbine hall's key tag: the office locker in the security office opens with 8371.",
           "box": [
             0.078,
@@ -14652,6 +14943,8 @@
           ],
           "boxSource": "review:agent-vision",
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
+          "image": "clues/key_tag.jpg?v=0a0942ea",
+          "alt": "Office locker Security office 8371",
           "type": "clue",
           "label": "The key tag",
           "note": "Carries the office-locker code the CONTROL player needs (control's first partner code). Read aloud. Escape-critical information. The number is step 6's, and it must not equal or contain any value in _scratch/ladder_key.csv nor any count the ladder's boss rungs produce or tempt (notes.md -> Step 4a -> Partner-code numerals)."
@@ -14784,7 +15077,8 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
           },
           "type": "door",
           "direction": "open",
@@ -14801,6 +15095,12 @@
             "log": "The pipe gallery door's log",
             "weights": "notes.md -> ESCAPE DETAIL -> The logs -> L2 (verify_logs.py)"
           },
+          "onPass": [
+            {
+              "set": "gallery_door_passed",
+              "to": true
+            }
+          ],
           "note": "Depicted door: a real object in the art, its destination visible from here. The door's box sits on its scanner panel (S-shaped dial, needle drawn by script over a blank panel; art constraint 1). Checks the outfit on the way IN only; passage only, never re-locks."
         }
       ],
@@ -14840,7 +15140,19 @@
               "at": "just left of centre",
               "desc": "against the side wall, a tall grey steel switchgear locker with ONE solid door, SHUT, no window in it, a small steel keypad with plain digit keys set in its door",
               "label": "The switchgear locker",
-              "lock": true
+              "lock": true,
+              "variants": [
+                {
+                  "state": "switchgear_locker_open",
+                  "when": {
+                    "eq": [
+                      "switchgear_locker_open",
+                      true
+                    ]
+                  },
+                  "reveal": "the locker open"
+                }
+              ]
             },
             {
               "id": "gas_log_desk",
@@ -14882,7 +15194,19 @@
               "door": {
                 "direction": "open",
                 "to": "m_pipes"
-              }
+              },
+              "variants": [
+                {
+                  "state": "gallery_door_open",
+                  "when": {
+                    "eq": [
+                      "gallery_door_passed",
+                      true
+                    ]
+                  },
+                  "reveal": "the door open"
+                }
+              ]
             },
             {
               "id": "pipe_door_log",
@@ -14896,6 +15220,24 @@
           "rigid": "the turbine casing beyond the flywheel, its plinth, the steam main, the grating over the steam pit, the desk, the locker and its keypad, the key board and the key, both doors, the scanner panel, the log board, the gantry crane and its runway beams",
           "atmosphere": "A very tall, bright, echoing steel machine hall, a yellow gantry crane overhead, a red glow coming up through the grating over the steam pit; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain",
           "negatives": "The concrete floor under the viewer's feet runs level to the open yard door and to the pipe gallery door's sill. EXACTLY ONE locker, its single solid door shut, so nothing inside it can be seen; its keypad keys show only plain digits. EXACTLY ONE key on the key board. EXACTLY ONE shut door with ONE blank scanner panel and ONE blank log board. The steam main runs whole from the far wall to the turbine: no pipe ending in mid-air. The crane runs on its two runway beams: nothing hangs from cables. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still.",
+          "states": {
+            "gallery_door_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the door described here: the heavy steel pipe gallery door in the pale side wall now stands wide OPEN, swung back on its hinges against the wall, and through the doorway a long, low, narrow pipe gallery: silver insulated pipe banks along both walls and overhead, a steel grating floor running level from the hall's concrete over the sill, bright cool white light from strip lights overhead. The door frame, the wall round it, the square scanner panel beside the door (its face still a blank pale-grey plate with nothing on it) and the blank white board on the wall all stay exactly as they are. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
+              "change": "only the door, now standing open",
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (_scratch/door_open/gen_door_open.py); its clip is rendered from this still",
+              "motionClosing": "The open pipe gallery door, its frame, the wall round it, the scanner panel and everything seen through the doorway in the pipe gallery stay perfectly still and rigid; the door never swings or closes, and no steam or vapour appears in or through the doorway."
+            },
+            "switchgear_locker_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the locker described here: the tall grey steel switchgear locker against the side wall just left of centre now has its ONE solid door standing wide OPEN, swung out on its hinges, the small digit keypad still on the door. Inside the locker, hanging from a single hook, a plain white plant badge card on a blue lanyard, the card blank; behind it the locker's plain dark grey steel interior and a few bundled cables at the back. Everything else in the room stays exactly as it is. No people, no text, nothing that can be read.",
+              "change": "only the locker, its door now standing open",
+              "note": "Full-scene redraw of scene.png (_scratch/locker_open/gen_locker_open.py, take 1); only its locker region is composited onto scene.png and the base clip (composite_locker.py): the clip is the accepted base clip with the locker region held still, not a render"
+            },
+            "gallery_locker_open": {
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes, and the left and right edges exactly as they are so the panorama still wraps. Change ONLY the locker described here: the tall grey steel switchgear locker against the side wall just left of centre now has its ONE solid door standing wide OPEN, swung out on its hinges, the small digit keypad still on the door. Inside the locker, hanging from a single hook, a plain white plant badge card on a blue lanyard, the card blank; behind it the locker's plain dark grey steel interior and a few bundled cables at the back. Everything else in the room stays exactly as it is. No people, no text, nothing that can be read.",
+              "change": "the pipe gallery door and the switchgear locker both open",
+              "note": "Full-scene redraw of scene.png (_scratch/locker_open/gen_locker_open.py, take 1); only its locker region is composited onto the gallery_door_open still and clip (composite_locker.py): the clip is the accepted gallery_door_open clip with the locker region held still, not a render"
+            }
+          },
           "room": "m_turbine",
           "scaffold": {
             "kind": "skeleton",
@@ -15002,7 +15344,7 @@
           }
         },
         "scenePrompt": "This is a seamless 360-degree panorama from the concrete floor of a very tall new turbine hall of a geothermal plant at night, a long steel hall on steel columns. This is an EQUIRECTANGULAR 360 panorama, not a flat photograph: the walls wrap continuously right around the viewer with strong barrel curvature, the ceiling and floor bow across the frame, and any surface toward the left or right of the frame is at the viewer's SIDE, seen at a glancing angle rather than face-on. It is NOT a flat frontal elevation of one wall, there is no single-vanishing-point composition, and it is never a view of the room from outside it or from across it. Directly behind the viewer, split across the extreme left and extreme right edges, is a plain stretch of pale grey insulated steel wall panels, uniform and unbroken: the far-left edge and the far-right edge are the two halves of this one surface and must match exactly in colour, texture, and lighting, joining into a single continuous, unbroken whole when the image wraps left to right. On the far left, well in from the edge of the frame, on the wall near the yard door, a small steel key board with hooks, and on one hook a single key on a plain blank steel key tag; to the left, standing well in from the edge of the frame, in the side wall, the steel door to the yard standing OPEN onto the floodlit apron outside, the floor running level through it; just left of centre, against the side wall, a tall grey steel switchgear locker with ONE solid door, SHUT, no window in it, a small steel keypad with plain digit keys set in its door; dead ahead in the centre, a few paces away on the hall floor, a steel operator's desk with a screen showing a blue line trace climbing across a dark grid, no readable characters; dead ahead in the centre, set flush in the concrete floor between the desk and the turbine's plinth, a square steel grating hatch over the steam pit, a red glow coming up through its bars; dead ahead in the centre, behind the desk, the huge new turbine-generator set on its concrete plinth, a fat silver-lagged steam main coming in through the hall's far wall and running along the floor to join the turbine's casing at its inlet, and at the turbine's near end a great exposed steel flywheel with six spokes, spinning fast on its shaft, its spokes crisp and sharp; dead ahead in the centre, high overhead, a yellow gantry crane spanning the hall from wall to wall, its end wheels sitting on two steel runway beams carried along the tops of both side walls on the building's columns; just right of centre, in the side wall, the pipe gallery door: a heavy steel door, SHUT, set flush in its frame, the floor running level to its sill; on the wall at its left at shoulder height, its scanner panel: a plain square panel in a safety-yellow steel housing on a short wall bracket, its face a blank pale-grey dial plate with nothing on it; to the right, on the same wall to the right of the door, its log board: a tall steel-framed board with a plain blank pale face, empty, square to the viewer. A very tall, bright, echoing steel machine hall, a yellow gantry crane overhead, a red glow coming up through the grating over the steam pit; a brand-new volcano resort and geothermal works high on a steep island volcano: dark basalt, red-brown scoria, pale pumice and real sulfur, poured concrete, galvanized and brushed steel, glass and safety-yellow paint, everything clean and new, every blue cobalt-to-violet and every hot glow red-orange; fine natural film grain. The concrete floor under the viewer's feet runs level to the open yard door and to the pipe gallery door's sill. EXACTLY ONE locker, its single solid door shut, so nothing inside it can be seen; its keypad keys show only plain digits. EXACTLY ONE key on the key board. EXACTLY ONE shut door with ONE blank scanner panel and ONE blank log board. The steam main runs whole from the far wall to the turbine: no pipe ending in mid-air. The crane runs on its two runway beams: nothing hangs from cables. No people, no human figures, no faces, no mannequins and no statues anywhere. No readable words, no legible writing, no captions, no logos, and no painted numbers on any wall, sign, screen, poster or board. No hard hats, armbands, badges or overalls anywhere except the ones described. No teal or green light and no amber light anywhere. No cable car and no gondola cabin hanging from a cable: the only railway is the monorail running on its concrete beam. No rust, no stains, no ruins, no old mining buildings: everything is brand new. It is night: no daylight, no sunset glow, no blue-hour sky. The image is SHARP: no motion blur, no streaking, no smeared or doubled detail anywhere; everything in this picture is standing still, and any movement described is what the cinemagraph will add later, never something painted into the still. Shot on a full-frame DSLR at 24mm, f/8, high-bay white lamps far overhead, high dynamic range, realistic depth of field, fine natural film grain, true-to-life colour. EDGE DISCIPLINE: the leftmost 6% and the rightmost 6% of the image must contain nothing but the plain continuous backdrop named above — no object, structure, post, path, fence, building corner, vehicle or figure may appear, begin or end inside those two margins, and no cast shadow may fall across them. Keep every object of interest well inboard. THE GROUND IS ONE SURFACE: the ground at the extreme left edge and the ground at the extreme right edge are the SAME patch of ground seen from the same standing point. Its paving, texture, colour, wetness and the base of anything resting on it must continue unbroken and perfectly aligned across that join, at the same height and the same scale on both sides. Again: the extreme left and right edges must align perfectly into a plain stretch of pale grey insulated steel wall panels, uniform and unbroken, with no visible seam, join, or repetition.",
-        "specBuild": "412d099e8e8db49bcacd",
+        "specBuild": "29035274322c11aed77e",
         "seam": {
           "stage": "screened",
           "band": "sky",
@@ -15030,14 +15372,14 @@
           "type": "puzzle",
           "label": "The plant's gas log",
           "box": [
-            0.4615,
-            0.5478,
-            0.5388,
-            0.6681
+            0.482,
+            0.5227,
+            0.5593,
+            0.643
           ],
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "The plant's gas log runs back over every day the owner built his alarm on. In <code>crater_monitoring</code>, fit a logistic regression on the training days only, with <code>sulfur_dioxide_tonnes_per_day</code> as the one predictor and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\". Find the probability the model gives the training day 2021-10-20 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "The plant's gas log runs back over every day the owner built his alarm on. In crater_monitoring, fit a logistic regression on the training days only, with sulfur_dioxide_tonnes_per_day as the one predictor and eruption_within_week as the response. The training days are the rows whose record is \"training\". Find the probability the model gives the training day 2021-10-20 of being followed by an eruption within the week, and store that probability, as a single number to two decimal places, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -15056,8 +15398,9 @@
           "form": "check",
           "solveSfx": {
             "src": "audio/solve_m_turbine_the_plant_s_gas_log_access_blip.mp3",
-            "volume": 0.6
-          }
+            "volume": 0.02787583184182322
+          },
+          "boxSource": "moved:testplay"
         },
         {
           "id": "the_switchgear_locker",
@@ -15092,7 +15435,7 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_turbine_the_switchgear_locker_keypad_unlock.mp3",
-            "volume": 0.6
+            "volume": 0.38479359637168825
           }
         },
         {
@@ -15135,10 +15478,12 @@
             0.115,
             0.586
           ],
-          "body": "A key tag on a hook by the switchgear, inked by hand: <i>Office locker, security office: 8371.</i>",
+          "body": "",
           "pickup": "The turbine hall's key tag: the office locker in the security office opens with 8371.",
           "boxSource": "review:agent-vision",
-          "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)"
+          "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
+          "image": "clues/key_tag.jpg?v=0a0942ea",
+          "alt": "Office locker Security office 8371"
         },
         {
           "id": "the_pipe_gallery_door_s_log",
@@ -15282,8 +15627,15 @@
           "boxNote": "eye-checked 2026-11-21/22 (Sonnet proposal, agent verified on overlay)",
           "scanLines": {
             "prompt": "Step into the scanner",
-            "refused": "The needle stops short of the line. The door stays shut."
-          }
+            "refused": "The needle stops short of the line. The door stays shut.",
+            "passed": "The needle clears the line. The door opens."
+          },
+          "onPass": [
+            {
+              "set": "gallery_door_passed",
+              "to": true
+            }
+          ]
         },
         {
           "id": "clip_base",
@@ -15305,6 +15657,158 @@
             ],
             "video": "m_turbine/cine_base.mp4"
           }
+        },
+        {
+          "id": "gallery_door_open_wash",
+          "type": "ambient",
+          "label": "The door open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene door-open state: an unmasked full-scene edit of scene.png (ref_clips_and_states.md).",
+          "variants": [
+            {
+              "state": "gallery_door_open",
+              "when": {
+                "eq": [
+                  "gallery_door_passed",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "m_turbine/scene_gallery_door_open.png"
+            }
+          ]
+        },
+        {
+          "id": "switchgear_locker_open_wash",
+          "type": "ambient",
+          "label": "The locker open",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Full-scene locker-open state (Lucas, 2026-11-29): a full redraw of scene.png whose locker region alone is composited onto the still (_scratch/locker_open/composite_locker.py). `ambient` is filtered out of rendering.",
+          "variants": [
+            {
+              "state": "switchgear_locker_open",
+              "when": {
+                "eq": [
+                  "switchgear_locker_open",
+                  true
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "m_turbine/scene_switchgear_locker_open.png"
+            },
+            {
+              "state": "gallery_locker_open",
+              "when": {
+                "all": [
+                  {
+                    "eq": [
+                      "switchgear_locker_open",
+                      true
+                    ]
+                  },
+                  {
+                    "eq": [
+                      "gallery_door_passed",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "box": [
+                0,
+                0,
+                1,
+                1
+              ],
+              "panorama": "m_turbine/scene_gallery_locker_open.png"
+            }
+          ]
+        },
+        {
+          "id": "clip_gallery_door_open",
+          "type": "ambient",
+          "label": "Scene motion (door open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "The open-door clip rendered from the open still (queue_state_clips.py), accepted by Lucas on tab 3.",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "m_turbine/cine_gallery_door_open.mp4",
+            "state": "gallery_door_open"
+          }
+        },
+        {
+          "id": "clip_switchgear_locker_open",
+          "type": "ambient",
+          "label": "Scene motion (switchgear_locker_open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "The base clip with the open locker's region composited in (_scratch/locker_open/composite_locker.py, Lucas 2026-11-29).",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "m_turbine/cine_switchgear_locker_open.mp4",
+            "state": "switchgear_locker_open"
+          }
+        },
+        {
+          "id": "clip_gallery_locker_open",
+          "type": "ambient",
+          "label": "Scene motion (gallery_locker_open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "The base clip with the open locker's region composited in (_scratch/locker_open/composite_locker.py, Lucas 2026-11-29).",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "m_turbine/cine_gallery_locker_open.mp4",
+            "state": "gallery_locker_open"
+          }
         }
       ],
       "sfx": [
@@ -15315,7 +15819,7 @@
         },
         {
           "src": "audio/m_turbine_whine.mp3",
-          "volume": 0.35,
+          "volume": 0.08506048134946122,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -15340,7 +15844,7 @@
         {
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The sensor panel wants to know which day of this season looked worst. In <code>crater_monitoring</code>, fit a logistic regression on the training days with all five readings, <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code>, as the predictors and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
+            "prompt": "The sensor panel wants to know which day of this season looked worst. In crater_monitoring, fit a logistic regression on the training days with all five readings, gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c, as the predictors and eruption_within_week as the response. The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to p, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
             "answer": "2026-07-03",
             "idColumn": "date",
             "idNoun": "day",
@@ -15367,7 +15871,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_pipes_the_sensor_panel_scanner_beep.mp3",
-            "volume": 0.6
+            "volume": 0.049513979898660576
           },
           "type": "puzzle",
           "label": "The sensor panel",
@@ -15614,7 +16118,7 @@
           ],
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The sensor panel wants to know which day of this season looked worst. In <code>crater_monitoring</code>, fit a logistic regression on the training days with all five readings, <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code>, as the predictors and <code>eruption_within_week</code> as the response. The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
+            "prompt": "The sensor panel wants to know which day of this season looked worst. In crater_monitoring, fit a logistic regression on the training days with all five readings, gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c, as the predictors and eruption_within_week as the response. The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". Use the model to predict the held-back days, plot each held-back day's probability of being followed by an eruption within the week with the 0.5 cut-off marked, assign the plot to p, press “Draw the clickable chart”, and click the day the model rates most likely to be followed by an eruption within the week.",
             "answer": "2026-07-03",
             "idColumn": "date",
             "idNoun": "day",
@@ -15640,7 +16144,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_pipes_the_sensor_panel_scanner_beep.mp3",
-            "volume": 0.6
+            "volume": 0.049513979898660576
           }
         },
         {
@@ -15699,12 +16203,12 @@
       "sfx": [
         {
           "src": "audio/m_pipes_boiler_bed_a.mp3",
-          "volume": 0.3,
+          "volume": 0.16758218013804238,
           "mode": "loop"
         },
         {
           "src": "audio/m_pipes_steam_jet.mp3",
-          "volume": 0.35,
+          "volume": 0.17669645480623133,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -15729,7 +16233,7 @@
         {
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The works control screen weighs every reading the plant takes, and asks which one should carry the most weight. In <code>crater_monitoring</code>, put the five readings <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code> on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and <code>eruption_within_week</code> as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose <code>record</code> is \"training\". Assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the reading that moves the probability most.",
+            "prompt": "The works control screen weighs every reading the plant takes, and asks which one should carry the most weight. In crater_monitoring, put the five readings gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and eruption_within_week as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose record is \"training\". Assign the plot to p, press “Draw the clickable chart”, and click the reading that moves the probability most.",
             "answer": "gas_ratio",
             "idColumn": "variable",
             "idNoun": "reading",
@@ -15756,7 +16260,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_sulphur_the_works_control_screen_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           },
           "type": "puzzle",
           "label": "The works control screen",
@@ -22143,7 +22647,7 @@
           ],
           "starterCode": "crater_monitoring",
           "pick": {
-            "prompt": "The works control screen weighs every reading the plant takes, and asks which one should carry the most weight. In <code>crater_monitoring</code>, put the five readings <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code> on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and <code>eruption_within_week</code> as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose <code>record</code> is \"training\". Assign the plot to <code>p</code>, press “Draw the clickable chart”, and click the reading that moves the probability most.",
+            "prompt": "The works control screen weighs every reading the plant takes, and asks which one should carry the most weight. In crater_monitoring, put the five readings gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c on the same footing by scaling them (each to a mean of zero and a standard deviation of one, as the classification chapter does), fit a logistic regression on the training days with all of them as the predictors and eruption_within_week as the response, and plot the size of each reading's coefficient (its value ignoring the sign; leave out the intercept). The training days are the rows whose record is \"training\". Assign the plot to p, press “Draw the clickable chart”, and click the reading that moves the probability most.",
             "answer": "gas_ratio",
             "idColumn": "variable",
             "idNoun": "reading",
@@ -22169,7 +22673,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_m_sulphur_the_works_control_screen_ui_confirm.mp3",
-            "volume": 0.6
+            "volume": 0.2071227654326491
           }
         },
         {
@@ -29613,7 +30117,7 @@
         },
         {
           "src": "audio/m_catwalks_gas_jet.mp3",
-          "volume": 0.35,
+          "volume": 0.20451625710732818,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -29638,7 +30142,7 @@
         {
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "Most days are not followed by an eruption, so a rule that always says no is right on most days. In <code>crater_monitoring</code>, fit the pipe gallery's model again (a logistic regression on the training days, with <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code> as the predictors and <code>eruption_within_week</code> as the response), and predict the held-back days at the 0.5 cut-off (its <code>predicted_class</code>). The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". First compare how many held-back days your model calls right with how many a rule that always says no calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (<code>eruption_within_week</code> is \"yes\"), on how many did your model say yes? Store that number of days, as a single whole number, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "Most days are not followed by an eruption, so a rule that always says no is right on most days. In crater_monitoring, fit the pipe gallery's model again (a logistic regression on the training days, with gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c as the predictors and eruption_within_week as the response), and predict the held-back days at the 0.5 cut-off (its predicted_class). The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". First compare how many held-back days your model calls right with how many a rule that always says no calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (eruption_within_week is \"yes\"), on how many did your model say yes? Store that number of days, as a single whole number, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -29663,7 +30167,7 @@
           "boxSource": "draft:skeleton",
           "solveSfx": {
             "src": "audio/solve_m_catctl_the_catwalk_control_console_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           },
           "type": "puzzle",
           "label": "The catwalk control console",
@@ -35319,7 +35823,7 @@
           ],
           "starterCode": "crater_monitoring",
           "check": {
-            "prompt": "Most days are not followed by an eruption, so a rule that always says no is right on most days. In <code>crater_monitoring</code>, fit the pipe gallery's model again (a logistic regression on the training days, with <code>gas_ratio</code>, <code>sulfur_dioxide_tonnes_per_day</code>, <code>vent_temperature_c</code>, <code>lake_acidity_ph</code> and <code>air_temperature_c</code> as the predictors and <code>eruption_within_week</code> as the response), and predict the held-back days at the 0.5 cut-off (its <code>predicted_class</code>). The training days are the rows whose <code>record</code> is \"training\"; the held-back days are the rows whose <code>record</code> is \"held back\". First compare how many held-back days your model calls right with how many a rule that always says no calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (<code>eruption_within_week</code> is \"yes\"), on how many did your model say yes? Store that number of days, as a single whole number, in an object called <code>answer</code>. Then click \"Check my answer\".",
+            "prompt": "Most days are not followed by an eruption, so a rule that always says no is right on most days. In crater_monitoring, fit the pipe gallery's model again (a logistic regression on the training days, with gas_ratio, sulfur_dioxide_tonnes_per_day, vent_temperature_c, lake_acidity_ph and air_temperature_c as the predictors and eruption_within_week as the response), and predict the held-back days at the 0.5 cut-off (its predicted_class). The training days are the rows whose record is \"training\"; the held-back days are the rows whose record is \"held back\". First compare how many held-back days your model calls right with how many a rule that always says no calls right. Then count what a warning is for: of the held-back days followed by an eruption within the week (eruption_within_week is \"yes\"), on how many did your model say yes? Store that number of days, as a single whole number, in an object called answer. Then click \"Check my answer\".",
             "requires": [
               "answer"
             ],
@@ -35342,7 +35846,7 @@
           "lockedBody": "The console logs every reading over the vents; it is no use to you until you know what drives the risk.",
           "solveSfx": {
             "src": "audio/solve_m_catctl_the_catwalk_control_console_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           }
         },
         {
@@ -35431,7 +35935,7 @@
         },
         {
           "src": "audio/m_catctl_fumarole_jet.mp3",
-          "volume": 0.35,
+          "volume": 0.07091332285573515,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -41435,7 +41939,7 @@
         },
         {
           "src": "audio/m_lake_gas_gulp.mp3",
-          "volume": 0.35,
+          "volume": 0.22894324599085114,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -44868,7 +45372,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_platform_the_gate_panel_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           },
           "type": "lock",
           "label": "The gate panel",
@@ -45123,7 +45627,8 @@
           "scanLines": {
             "prompt": "Step into the scanner",
             "refused": "The needle stops short of the line. The gate stays shut.",
-            "lockdown": "The scanner sounds an alarm and the gate locks down. You fall back to the staff locker room until it resets."
+            "lockdown": "The scanner sounds an alarm and the gate locks down. You fall back to the staff locker room until it resets.",
+            "passed": "The needle clears the line. The gate opens."
           },
           "type": "door",
           "direction": "open",
@@ -51974,7 +52479,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_platform_the_gate_panel_machine_startup.mp3",
-            "volume": 0.6
+            "volume": 0.05850969524198537
           }
         },
         {
@@ -52242,7 +52747,8 @@
           "scanLines": {
             "prompt": "Step into the scanner",
             "refused": "The needle stops short of the line. The gate stays shut.",
-            "lockdown": "The scanner sounds an alarm and the gate locks down. You fall back to the staff locker room until it resets."
+            "lockdown": "The scanner sounds an alarm and the gate locks down. You fall back to the staff locker room until it resets.",
+            "passed": "The needle clears the line. The gate opens."
           },
           "availableWhen": {
             "all": [
@@ -52346,7 +52852,7 @@
       "sfx": [
         {
           "src": "audio/platform_dark_roar_bed_b.mp3",
-          "volume": 0.3,
+          "volume": 0.18290595107268107,
           "mode": "loop",
           "states": [
             "base"
@@ -52354,7 +52860,7 @@
         },
         {
           "src": "audio/platform_powered_hum_bed_b.mp3",
-          "volume": 0.3,
+          "volume": 0.09511036229994932,
           "mode": "loop",
           "states": [
             "station_power"
@@ -52400,7 +52906,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_lockers_the_tall_steel_locker_locker_door.mp3",
-            "volume": 0.6
+            "volume": 0.24475289419159266
           },
           "type": "lock",
           "label": "The tall steel locker",
@@ -52768,7 +53274,7 @@
           "boxNote": "eye-checked 2026-11-23 (Sonnet proposal, agent verified on overlay)",
           "solveSfx": {
             "src": "audio/solve_lockers_the_tall_steel_locker_locker_door.mp3",
-            "volume": 0.6
+            "volume": 0.24475289419159266
           }
         },
         {
@@ -52997,7 +53503,8 @@
             "flat": true,
             "fade": true,
             "sfx": "audio/ride_transit_night_pass.mp3",
-            "sfxVolume": 0.6
+            "sfxVolume": 0.6,
+            "fadeEnd": true
           },
           "type": "door",
           "direction": "open",
@@ -57230,7 +57737,8 @@
             "flat": true,
             "fade": true,
             "sfx": "audio/ride_transit_night_pass.mp3",
-            "sfxVolume": 0.6
+            "sfxVolume": 0.6,
+            "fadeEnd": true
           }
         }
       ],
@@ -57440,5 +57948,10 @@
       "src": "audio/scan_tick_ping_sweep.mp3",
       "volume": 0.5
     }
+  },
+  "music": "../../flat_clustering/heist/audio/heist_theme.mp3",
+  "musicVolume": 0.23,
+  "musicCredit": {
+    "text": "Lucas Busta — “Bond Compilation”"
   }
 }

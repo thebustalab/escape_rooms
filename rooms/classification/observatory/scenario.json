@@ -682,6 +682,28 @@
               "panorama": "plate_vault/scene_storm_door_1_open.png"
             }
           ]
+        },
+        {
+          "id": "clip_storm_door_1_open",
+          "type": "ambient",
+          "label": "Scene motion (storm door 1 open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Carrier for this room's BAKED full-scene cinemagraph. `ambient` is filtered out of rendering, so it shows no marker and intercepts no clicks; it exists only to hold the clip. Written by /api/play-source.",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "plate_vault/cine_storm_door_1_open.mp4",
+            "state": "storm_door_1_open"
+          }
         }
       ],
       "sfx": [
@@ -3454,9 +3476,9 @@
           },
           "states": {
             "storm_door_2_open": {
-              "prompt": "The plain green-painted oak storm door, with its brass hand-wheel, has swung wide OPEN and stands folded back flat against the whitewashed wall beside its frame. Through the open doorway: the moonlit deck outside, pale silver frosted flagstones running out to a brass railing, a shining white floor of cloud beyond it and a starry night sky above. The edit reaches down to the floor: the closed door's sill is gone, and anything standing in front of the doorway (a desk, a table, a stove) stays exactly where it is, whole, its legs standing on the floor. Keep everything outside the doorway exactly as it is: same walls, frame, floor, lighting and camera. No people, no text.",
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes. Change ONLY the door described here: the study's plain green-painted oak storm door, with its brass hand-wheel, now stands swung wide OPEN against the whitewashed wall beside its frame, and through the open doorway the moonlit deck outside: pale silver frosted flagstones running out to a brass railing, a shining white sea of cloud beyond it and a starry night sky above. The room's own plank floor runs right up to the door's sill. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
               "change": "only the door, now standing open",
-              "note": "Door-open state (masked edit of scene.png, authoring_v2/door_open_states.py); its clip is a rendered state clip from this still (Lucas, 2026-11-24). Still = take v6 (crop route, edit reaching the floor), so no desk leg or sill shows under the open door."
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (the harness's /api/gen-fullscene-variant route), take v1 of _scratch/door_open/fullscene_r1.sh; its clip is a rendered state clip from this still (Lucas, 2026-11-25)."
             }
           }
         },
@@ -3513,10 +3535,10 @@
           "type": "door",
           "label": "The storm door out to the second deck",
           "box": [
-            0.4404,
-            0.4079,
-            0.4834,
-            0.6689
+            0.4279,
+            0.4303,
+            0.4709,
+            0.6913
           ],
           "direction": "forward",
           "to": "deck_twinkle",
@@ -3572,10 +3594,10 @@
           "type": "dial",
           "label": "The storm-door hand-wheel",
           "box": [
-            0.4413,
-            0.5267,
-            0.4623,
-            0.5887
+            0.4453,
+            0.5053,
+            0.4663,
+            0.5673
           ],
           "key": "storm_wheel_2",
           "states": [
@@ -3643,12 +3665,34 @@
               "panorama": "notebook_room/scene_storm_door_2_open.png"
             }
           ]
+        },
+        {
+          "id": "clip_storm_door_2_open",
+          "type": "ambient",
+          "label": "Scene motion (storm door 2 open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Carrier for this room's BAKED full-scene cinemagraph. `ambient` is filtered out of rendering, so it shows no marker and intercepts no clicks; it exists only to hold the clip. Written by /api/play-source.",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "notebook_room/cine_storm_door_2_open.mp4",
+            "state": "storm_door_2_open"
+          }
         }
       ],
       "sfx": [
         {
           "src": "audio/notebook_room_stove_bed.mp3",
-          "volume": 0.227,
+          "volume": 0.13,
           "mode": "loop"
         },
         {
@@ -4772,10 +4816,10 @@
           "type": "dial",
           "label": "The storm-door hand-wheel",
           "box": [
-            0.842,
-            0.503,
-            0.873,
-            0.611
+            0.8441,
+            0.4985,
+            0.8751,
+            0.6065
           ],
           "key": "storm_wheel_3",
           "states": [
@@ -4790,7 +4834,7 @@
             "solved": "photometer_room"
           },
           "lockedBody": "The brass hand-wheel is seated hard. It will turn once the question on the photometer's coefficient plot is answered.",
-          "boxSource": "review:agent-vision",
+          "boxSource": "moved:testplay",
           "boxNote": "measured off the committed art at native resolution (observatory art run, 2026-11-23)"
         },
         {
@@ -4832,7 +4876,7 @@
         },
         {
           "src": "audio/photometer_room_film_rustle.mp3",
-          "volume": 0.9,
+          "volume": 0.11,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -24335,7 +24379,7 @@
         },
         {
           "src": "audio/directors_office_meter_tick.mp3",
-          "volume": 0.81,
+          "volume": 0.29,
           "mode": "interval",
           "gapMin": 12,
           "gapMax": 30
@@ -24433,7 +24477,7 @@
                       true
                     ]
                   },
-                  "reveal": "the same dome door now standing wide OPEN on a bright red glow inside, and high above it on the dome the long shutter slot standing open on the starry sky"
+                  "reveal": "the same dome door now standing wide OPEN on a moonlit stair inside, and high above it on the dome the long shutter slot standing open on the starry sky"
                 }
               ]
             },
@@ -35293,11 +35337,11 @@
           },
           "states": {
             "dome_door_open": {
-              "prompt": "the same heavy iron-bound oak dome door now standing wide OPEN, and through it, inside the dome, a steep iron stair lit by a bright red glow climbing straight UP away from the doorway towards the observing floor above, its treads and brass handrails glowing red; high above on the dome the long shutter slot standing open on the starry sky. Keep everything outside the doorway exactly as it is: same walls, frame, floor, lighting and camera. No people, no text.",
+              "prompt": "Keep this exact panorama: the same camera, composition, every object, wall, floor, light and colour, pixel for pixel wherever nothing changes. Change ONLY the door described here: the heavy iron-bound oak dome door in the drum's stone wall now stands wide OPEN, swung back against the wall on its hinges, and through the doorway, inside the dome, a steep iron stair with brass handrails climbs straight UP away from the door towards the observing floor above, lit mainly by cool silver-blue moonlight falling from the open shutter slot high overhead, its treads, handrails and the stone stairwell walls pale and silvery in the moonlight, with only a faint touch of dim red lantern light far up at the top of the stair. The stone drum wall and the door frame are unchanged and crisp. Everything in front of and around the doorway stays whole and in place, standing on the floor. No people, no text.",
               "change": "only the door, now standing open",
-              "note": "Door-open state (masked edit of scene.png, authoring_v2/door_open_states.py); its clip is a rendered state clip from this still (Lucas, 2026-11-24).",
-              "rigid": "the open dome door, its iron-bound oak leaf, its stone frame, the stone drum wall around it and the red-lit stair inside",
-              "motionClosing": "Only that moves; the open dome door, its iron-bound oak leaf, its stone frame, the stone drum wall around it and the red-lit stair inside stay perfectly fixed and rigid, and nothing else opens, swings, peels or changes shape."
+              "note": "Full-scene door-open state: an UNMASKED full-size edit of scene.png dropped in whole (the harness's /api/gen-fullscene-variant route), take v1 of _scratch/door_open/fullscene_r2.sh, moonlit stair (Lucas, 2026-11-25: the dome is mainly moonlight, not red); its clip is a rendered state clip from this still (Lucas, 2026-11-25).",
+              "rigid": "the open dome door, its iron-bound oak leaf, its stone frame, the stone drum wall around it and the moonlit stair inside",
+              "motionClosing": "Only that moves; the open dome door, its iron-bound oak leaf, its stone frame, the stone drum wall around it and the moonlit stair inside stay perfectly fixed and rigid, and nothing else opens, swings, peels or changes shape."
             }
           }
         },
@@ -35440,6 +35484,28 @@
               "panorama": "deck_stars/scene_dome_door_open.png"
             }
           ]
+        },
+        {
+          "id": "clip_dome_door_open",
+          "type": "ambient",
+          "label": "Scene motion (dome door open)",
+          "box": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "note": "Carrier for this room's BAKED full-scene cinemagraph. `ambient` is filtered out of rendering, so it shows no marker and intercepts no clicks; it exists only to hold the clip. Written by /api/play-source.",
+          "cinemagraph": {
+            "box": [
+              0,
+              0,
+              1,
+              1
+            ],
+            "video": "deck_stars/cine_dome_door_open.mp4",
+            "state": "dome_door_open"
+          }
         }
       ],
       "sfx": [
@@ -35500,8 +35566,8 @@
               "b": 0.8,
               "w": [
                 -0.05,
-                -1.0,
-                0.0,
+                -1,
+                0,
                 0.03
               ]
             },
@@ -35513,8 +35579,8 @@
               "b": 0.7,
               "w": [
                 -0.8,
-                0.0,
-                0.0,
+                0,
+                0,
                 0.3
               ]
             },
@@ -35523,7 +35589,7 @@
               "bearing": 74,
               "altitude": 28,
               "brochure": false,
-              "b": 1.0,
+              "b": 1,
               "w": [
                 -0.05,
                 -0.4,
@@ -35553,7 +35619,7 @@
               "w": [
                 -0.05,
                 -0.9,
-                0.0,
+                0,
                 0.03
               ]
             },
@@ -35566,7 +35632,7 @@
               "w": [
                 -0.3,
                 -0.25,
-                0.0,
+                0,
                 0.15
               ]
             },
@@ -35579,7 +35645,7 @@
               "w": [
                 -0.4,
                 -0.2,
-                0.0,
+                0,
                 0.2
               ]
             },
@@ -35592,7 +35658,7 @@
               "w": [
                 -0.05,
                 -0.1,
-                0.0,
+                0,
                 0.03
               ]
             },
@@ -35604,7 +35670,7 @@
               "b": 0.6,
               "w": [
                 -0.7,
-                0.0,
+                0,
                 -0.6,
                 0.3
               ]
@@ -35616,10 +35682,10 @@
               "brochure": false,
               "b": 1.2,
               "w": [
-                0.0,
+                0,
                 -0.9,
-                0.0,
-                0.0
+                0,
+                0
               ]
             },
             {
@@ -35630,7 +35696,7 @@
               "b": 0.8,
               "w": [
                 -0.3,
-                0.0,
+                0,
                 -0.2,
                 0.1
               ]
@@ -35722,6 +35788,22 @@
           },
           "eyepiece": {
             "views": {
+              "10010": {
+                "image": "closeups/eyepiece_great_nebula.png?v=7a0b2545",
+                "text": "The dome grinds around to the Great Nebula. In the eyepiece: a dim core sunk in orange glow; no wings."
+              },
+              "15372": {
+                "image": "closeups/eyepiece_saturns_rings.png?v=f0968426",
+                "text": "The dome grinds around to Saturn's rings. In the eyepiece: a shimmering yellow blob; the rings blur, no gap."
+              },
+              "26747": {
+                "image": "closeups/eyepiece_pegasus_cluster.png?v=ab9c004c",
+                "text": "The dome grinds around to the Pegasus Cluster. In the eyepiece: a gray fuzzy ball; no single stars."
+              },
+              "30016": {
+                "image": "closeups/eyepiece_ring_nebula.png?v=9344bb44",
+                "text": "The dome grinds around to the Ring Nebula. In the eyepiece: a dim gray smudge; the ring barely shows."
+              },
               "30716": {
                 "image": "closeups/eyepiece_double_double.png?v=25b918a5",
                 "text": "The dome grinds around to the Double Double. In the eyepiece: two bright stars smeared into one shimmering blob; no pairs."
@@ -35738,18 +35820,6 @@
                 "image": "closeups/eyepiece_crab_nebula.png?v=eaf1f600",
                 "text": "The dome grinds around to the Crab Nebula. In the eyepiece: orange-gray haze over the floodlights; nothing there."
               },
-              "15372": {
-                "image": "closeups/eyepiece_saturns_rings.png?v=f0968426",
-                "text": "The dome grinds around to Saturn's rings. In the eyepiece: a shimmering yellow blob; the rings blur, no gap."
-              },
-              "26747": {
-                "image": "closeups/eyepiece_pegasus_cluster.png?v=ab9c004c",
-                "text": "The dome grinds around to the Pegasus Cluster. In the eyepiece: a gray fuzzy ball; no single stars."
-              },
-              "30016": {
-                "image": "closeups/eyepiece_ring_nebula.png?v=9344bb44",
-                "text": "The dome grinds around to the Ring Nebula. In the eyepiece: a dim gray smudge; the ring barely shows."
-              },
               "04215": {
                 "image": "closeups/eyepiece_the_comet.png?v=da31fbe0",
                 "text": "The dome grinds around to the comet. In the eyepiece: glowing haze low over the floodlights; no tail."
@@ -35761,10 +35831,6 @@
               "07544": {
                 "image": "closeups/eyepiece_seven_sisters.png?v=1403c286",
                 "text": "The dome grinds around to the Seven Sisters. In the eyepiece: a few bright stars in a pale sky; the blue haze and the faint stars gone."
-              },
-              "10010": {
-                "image": "closeups/eyepiece_great_nebula.png?v=7a0b2545",
-                "text": "The dome grinds around to the Great Nebula. In the eyepiece: a dim core sunk in orange glow; no wings."
               }
             },
             "emptySky": {
@@ -38602,8 +38668,8 @@
               "b": 0.8,
               "w": [
                 -0.05,
-                -1.0,
-                0.0,
+                -1,
+                0,
                 0.03
               ]
             },
@@ -38615,8 +38681,8 @@
               "b": 0.7,
               "w": [
                 -0.8,
-                0.0,
-                0.0,
+                0,
+                0,
                 0.3
               ]
             },
@@ -38625,7 +38691,7 @@
               "bearing": 74,
               "altitude": 28,
               "brochure": false,
-              "b": 1.0,
+              "b": 1,
               "w": [
                 -0.05,
                 -0.4,
@@ -38655,7 +38721,7 @@
               "w": [
                 -0.05,
                 -0.9,
-                0.0,
+                0,
                 0.03
               ]
             },
@@ -38668,7 +38734,7 @@
               "w": [
                 -0.3,
                 -0.25,
-                0.0,
+                0,
                 0.15
               ]
             },
@@ -38681,7 +38747,7 @@
               "w": [
                 -0.4,
                 -0.2,
-                0.0,
+                0,
                 0.2
               ]
             },
@@ -38694,7 +38760,7 @@
               "w": [
                 -0.05,
                 -0.1,
-                0.0,
+                0,
                 0.03
               ]
             },
@@ -38706,7 +38772,7 @@
               "b": 0.6,
               "w": [
                 -0.7,
-                0.0,
+                0,
                 -0.6,
                 0.3
               ]
@@ -38718,10 +38784,10 @@
               "brochure": false,
               "b": 1.2,
               "w": [
-                0.0,
+                0,
                 -0.9,
-                0.0,
-                0.0
+                0,
+                0
               ]
             },
             {
@@ -38732,7 +38798,7 @@
               "b": 0.8,
               "w": [
                 -0.3,
-                0.0,
+                0,
                 -0.2,
                 0.1
               ]
@@ -38811,10 +38877,10 @@
           "type": "lock",
           "label": "The pointing console",
           "box": [
-            0.711,
-            0.548,
-            0.778,
-            0.822
+            0.7092,
+            0.4768,
+            0.7762,
+            0.7508
           ],
           "answer": "29323",
           "feedback": {
@@ -38824,6 +38890,22 @@
           },
           "eyepiece": {
             "views": {
+              "10010": {
+                "image": "closeups/eyepiece_great_nebula.png?v=7a0b2545",
+                "text": "The dome grinds around to the Great Nebula. In the eyepiece: a dim core sunk in orange glow; no wings."
+              },
+              "15372": {
+                "image": "closeups/eyepiece_saturns_rings.png?v=f0968426",
+                "text": "The dome grinds around to Saturn's rings. In the eyepiece: a shimmering yellow blob; the rings blur, no gap."
+              },
+              "26747": {
+                "image": "closeups/eyepiece_pegasus_cluster.png?v=ab9c004c",
+                "text": "The dome grinds around to the Pegasus Cluster. In the eyepiece: a gray fuzzy ball; no single stars."
+              },
+              "30016": {
+                "image": "closeups/eyepiece_ring_nebula.png?v=9344bb44",
+                "text": "The dome grinds around to the Ring Nebula. In the eyepiece: a dim gray smudge; the ring barely shows."
+              },
               "30716": {
                 "image": "closeups/eyepiece_double_double.png?v=25b918a5",
                 "text": "The dome grinds around to the Double Double. In the eyepiece: two bright stars smeared into one shimmering blob; no pairs."
@@ -38840,18 +38922,6 @@
                 "image": "closeups/eyepiece_crab_nebula.png?v=eaf1f600",
                 "text": "The dome grinds around to the Crab Nebula. In the eyepiece: orange-gray haze over the floodlights; nothing there."
               },
-              "15372": {
-                "image": "closeups/eyepiece_saturns_rings.png?v=f0968426",
-                "text": "The dome grinds around to Saturn's rings. In the eyepiece: a shimmering yellow blob; the rings blur, no gap."
-              },
-              "26747": {
-                "image": "closeups/eyepiece_pegasus_cluster.png?v=ab9c004c",
-                "text": "The dome grinds around to the Pegasus Cluster. In the eyepiece: a gray fuzzy ball; no single stars."
-              },
-              "30016": {
-                "image": "closeups/eyepiece_ring_nebula.png?v=9344bb44",
-                "text": "The dome grinds around to the Ring Nebula. In the eyepiece: a dim gray smudge; the ring barely shows."
-              },
               "04215": {
                 "image": "closeups/eyepiece_the_comet.png?v=da31fbe0",
                 "text": "The dome grinds around to the comet. In the eyepiece: glowing haze low over the floodlights; no tail."
@@ -38863,10 +38933,6 @@
               "07544": {
                 "image": "closeups/eyepiece_seven_sisters.png?v=1403c286",
                 "text": "The dome grinds around to the Seven Sisters. In the eyepiece: a few bright stars in a pale sky; the blue haze and the faint stars gone."
-              },
-              "10010": {
-                "image": "closeups/eyepiece_great_nebula.png?v=7a0b2545",
-                "text": "The dome grinds around to the Great Nebula. In the eyepiece: a dim core sunk in orange glow; no wings."
               }
             },
             "emptySky": {
@@ -38894,7 +38960,7 @@
           "maxAttempts": 3,
           "endsEscape": true,
           "boxNote": "measured off the committed art at native resolution (observatory art run, 2026-11-23)",
-          "boxSource": "review:agent-vision",
+          "boxSource": "moved:testplay",
           "solveSfx": {
             "src": "audio/solve_dome_the_pointing_console_church_latch_clank.mp3",
             "volume": 0.221
