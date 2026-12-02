@@ -32,8 +32,8 @@
 //   s.probabilities(night); s.setShare(0..1); s.share(); s.tally(); s.setCutoff(0.1..0.9); s.cutoff(); s.matrix(); s.ready; s.destroy().
 //   The root element carries the API as `.scoreboard` for tests.
 import { makeNights, NIGHT_PREDICTORS, fitLogistic, scaledCoefs, logistic, tallyPool, judge, alwaysNo, confusion, mean, sd }
-  from "./classification_math.js?v=185";
-import { shell, svgEl, el, button, slider, pct } from "./classification_ui.js?v=185";
+  from "./classification_math.js?v=186";
+import { shell, svgEl, el, button, slider, pct } from "./classification_ui.js?v=186";
 
 const TABS = [["several", "Several predictors"], ["scale", "Which predictors matter most"], ["judge", "Judging a classifier"], ["matrix", "Confusion matrix"]];
 const LESSONS = {
